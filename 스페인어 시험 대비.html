@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스페인어 시험 대비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험 직전 친구가 만들어 준 단권화 노트 — 빠르고 단단하게
+   IDEA: 스페인 기차표/승차권 — 빨강·노랑 띠, 펀칭 구멍, 정류장(단원) 순서
+   PICTURE: 첫 화면의 시험 범위 노선도 + 오늘의 진행률
+   COLOUR and TYPE: 스페인 국기 빨강 #c1121f 주색, 노랑 #f5b700 강조, 흰 바탕 / Archivo Black + Gothic A1
+   LAYOUT: 상단 빨간 띠 + 탭, 한 열 중심, 카드형 학습 도구 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100f);--ink:light-dark(#1d1716,#f4ece8);--mut:light-dark(#6d625f,#b4a7a2);--red:#c1121f;--red2:light-dark(#fde8e9,#3a1518);--gold:#f5b700;--gold2:light-dark(#fff6d6,#342a10);--line:light-dark(#eadfdc,#3a302d);--card:light-dark(#fff,#1e1817);--ok:light-dark(#0e7a43,#4fd08a);--bad:light-dark(#c1121f,#ff7a83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+.es{font-family:"Archivo Black","Gothic A1",sans-serif;letter-spacing:.01em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:22px;padding-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+header h1{font-size:clamp(30px,5vw,46px);margin:0}
+header p{margin:.3em 0 0;opacity:.92}
+.stripe{height:10px;background:var(--gold)}
+.ring{width:96px;height:96px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){header .wrap{grid-template-columns:1fr}.ring{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1 class="es">¡Vamos, Jaehee!</h1>
+      <p>고등학교 스페인어 시험 대비 · Lección 1–6 + 7단원 계절 + 스페인의 화가(p.122–123) + 학교 프린트</p>
+    </div>
+    <svg class="ring" viewBox="0 0 100 100" aria-label="전체 학습 진행률"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#f5b700" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="ringTxt" x="50" y="56" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">0%</text></svg>
+  </div>
+  <div class="stripe"></div>
+</header>
+<nav><div class="wrap" id="tabs">
+  <a href="#home">홈</a><a href="#units">단원 정리</a><a href="#dict">단어장</a><a href="#cards">단어 카드</a><a href="#quiz">퀴즈</a><a href="#drill">동사 훈련</a><a href="#write">직접 쓰기</a><a href="#countries">나라·수도</a><a href="#irreg">불규칙 동사</a><a href="#clock">시간·숫자</a><a href="#art">스페인 화가</a><a href="#wrong">오답노트</a>
+</div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;min-height:44px;font-weight:800}
+.btn.alt{background:var(--red2);color:var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.gold{background:var(--gold);color:#1d1716}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--gold2);font-size:14px}
+.tip{background:var(--gold2);border-left:5px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0}
+.warn{background:var(--red2);border-left:5px solid var(--red);padding:10px 14px;border-radius:8px;margin:10px 0}
+</style>
+<main><div class="wrap">
+
+<!-- HOME -->
+<style>
+.route{position:relative;padding:8px 0 4px}
+.stops{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;position:relative}
+.stops::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:8px;background:var(--red);border-radius:4px}
+.stop{position:relative;text-align:center;text-decoration:none;color:var(--ink)}
+.stop b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:5px solid var(--red);font-size:15px;position:relative}
+.stop.done b{background:var(--gold);border-color:var(--gold)}
+.stop span{font-size:12.5px;line-height:1.3;display:block}
+@media(max-width:600px){.stops{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}.stops::before{display:none}}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.plan a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.plan a strong{display:block;font-size:18px}
+</style>
+<section class="view" id="v-home">
+  <div class="panel">
+    <h2>시험 범위 노선도</h2>
+    <p class="muted">정류장을 누르면 그 단원 정리로 갑니다. 단원 끝의 "다 봤어요"를 누르면 노란색으로 바뀌어요.</p>
+    <div class="route"><div class="stops" id="stops"></div></div>
+  </div>
+  <div class="panel">
+    <h2>틈날 때 이렇게 쓰세요</h2>
+    <div class="plan">
+      <a href="#cards"><strong>5분 · 단어 카드</strong>모르는 카드만 다시 나오게 반복. 소리 버튼으로 발음까지.</a>
+      <a href="#drill"><strong>5분 · 동사 훈련</strong>ser·estar·ir·saber… 활용을 직접 타이핑. 시험 서술형 대비.</a>
+      <a href="#quiz"><strong>10분 · 퀴즈</strong>단어·문법·본문 해석·문화·화가 섞어서. 틀린 건 오답노트로.</a>
+      <a href="#clock"><strong>3분 · 시간·숫자</strong>시계 보고 Son las… 말하기, 0–30 숫자.</a>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>시험에 잘 나오는 함정 TOP 8</h2>
+    <ol id="traps"></ol>
+  </div>
+</section>
+
+<!-- UNITS -->
+<style>
+.unav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.unav .chip{flex:none}
+.unit h2 .es{color:var(--red)}
+.unit h3{margin-top:1.2em;font-size:19px}
+.lines{list-style:none;padding:0;margin:0}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.lines .ko{color:var(--mut)}
+.say{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lines .gl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mut)}
+.lines .gl b{color:var(--ink)}
+.hide-gl .lines .gl{display:none}
+.w{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:2px dotted var(--gold);cursor:pointer}
+#pop{position:fixed;z-index:20;max-width:280px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px #0004}
+.hide-ko .lines .ko{filter:blur(6px);cursor:pointer}
+@media(max-width:600px){.lines li{grid-template-columns:minmax(0,1fr) 44px}.lines .ko{grid-column:1}}
+</style>
+<section class="view" id="v-units">
+  <div class="row" style="justify-content:space-between">
+    <div class="unav" id="unav"></div>
+  </div>
+  <div class="row" style="margin:6px 0 14px"><button class="btn alt" id="hideKo" aria-pressed="false">해석 가리기</button><button class="btn alt" id="hideGl" aria-pressed="false">단어 풀이 숨기기</button><span class="muted">점선 단어를 누르면 뜻이 떠요</span></div>
+  <div id="unitBox"></div>
+</section>
+
+<!-- DICT -->
+<style>
+.dsearch{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.dl{columns:2 300px;column-gap:24px}
+.dl div{break-inside:avoid;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;justify-content:space-between}
+.dl b{font-weight:800}.dl small{color:var(--mut);white-space:nowrap}
+</style>
+<section class="view" id="v-dict">
+  <div class="panel">
+    <h2>단어장 — 시험 범위 전체</h2>
+    <input class="dsearch" id="dSearch" placeholder="스페인어나 한국어로 검색 (예: hambre, 배고픔)" aria-label="단어 검색">
+    <div class="chips" id="dUnits"></div>
+    <p class="muted" id="dCount"></p>
+  </div>
+  <div class="panel"><div class="dl" id="dList"></div></div>
+</section>
+
+<!-- CARDS -->
+<style>
+.card{min-height:250px;border-radius:20px;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;position:relative;cursor:pointer;user-select:none;border:none;width:100%}
+.card.back{background:var(--card);color:var(--ink);border:3px solid var(--red)}
+.card .big{font-size:clamp(28px,6vw,44px);line-height:1.15}
+.card .small{position:absolute;left:16px;top:12px;font-size:13px;opacity:.8}
+.card::after{content:"";position:absolute;left:-12px;top:50%;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.card::before{content:"";position:absolute;right:-12px;top:50%;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+</style>
+<section class="view" id="v-cards">
+  <div class="panel">
+    <div class="chips" id="cardUnits"></div>
+    <div class="row"><button class="chip" id="dirBtn" aria-pressed="false">한→스 방향</button><button class="chip" id="onlyBad" aria-pressed="false">모르는 것만</button><button class="chip" id="shuf">섞기</button></div>
+    <p class="muted" id="cardStat"></p>
+    <div class="bar"><i id="cardBar" style="width:0"></i></div>
+  </div>
+  <button class="card" id="card" aria-live="polite"></button>
+  <div class="row" style="margin-top:14px;justify-content:center">
+    <button class="btn alt" id="cPrev">← 이전</button>
+    <button class="btn red" id="cBad">몰라요</button>
+    <button class="btn gold" id="cGood">알아요</button>
+    <button class="btn alt" id="cSay">🔊 듣기</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<style>
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qq{font-size:clamp(20px,3.4vw,26px);font-weight:800;margin:10px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px;font-size:17px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.ex{margin-top:12px}
+.score{font-size:48px;color:var(--red)}
+</style>
+<section class="view" id="v-quiz">
+  <div class="panel" id="qSetup">
+    <h2>퀴즈 만들기</h2>
+    <p class="muted">범위</p><div class="chips" id="qUnits"></div>
+    <p class="muted">유형</p><div class="chips" id="qTypes"></div>
+    <p class="muted">문항 수</p><div class="chips" id="qN"></div>
+    <button class="btn red" id="qStart">시작</button>
+  </div>
+  <div class="panel" id="qBox" hidden></div>
+</section>
+
+<!-- DRILL -->
+<style>
+.dq{font-size:clamp(22px,4vw,30px);margin:10px 0}
+.dinp{width:100%;font-size:22px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.acc button,#wAcc button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+</style>
+<section class="view" id="v-drill">
+  <div class="panel">
+    <h2>동사 활용 타이핑</h2>
+    <div class="chips" id="dVerbs"></div>
+    <div class="row"><button class="chip" id="dLoose" aria-pressed="false">악센트 무시</button><span class="muted" id="dScore"></span></div>
+  </div>
+  <div class="panel">
+    <div class="dq" id="dQ"></div>
+    <input class="dinp" id="dIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력">
+    <div class="acc" id="acc"></div>
+    <div class="row"><button class="btn red" id="dCheck">확인</button><button class="btn alt" id="dSkip">모르겠어요</button></div>
+    <div class="ex" id="dEx"></div>
+  </div>
+  <div class="panel"><h3>동사 활용표 한눈에</h3><div class="scroll" id="vTable"></div></div>
+</section>
+
+<!-- WRITE -->
+<style>
+.wset{display:grid;gap:10px}
+.witem{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.witem .wq{margin-bottom:8px}
+.witem .wk{color:var(--mut);font-size:14px}
+.winp{width:100%;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.winp.ok{border-color:var(--ok)}.winp.no{border-color:var(--bad)}
+.wfb{font-size:14px;margin-top:6px}
+.dlg .who{font-weight:800;color:var(--red);margin-right:6px}
+.blank{display:inline-block;width:9em;max-width:60%;font-size:16px;padding:4px 8px;border:0;border-bottom:2px solid var(--gold);background:var(--gold2);color:var(--ink);border-radius:6px 6px 0 0}
+.blank.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.blank.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+</style>
+<section class="view" id="v-write">
+  <div class="panel">
+    <h2>직접 써 보기</h2>
+    <p class="muted">빈칸이나 칸에 직접 쓰고 "채점"을 누르세요. 문장 끝 부호(¿ ? ¡ ! .)와 대소문자는 신경 안 써도 돼요.</p>
+    <div class="chips" id="wSets"></div>
+    <div class="row"><button class="chip" id="wLoose" aria-pressed="false">악센트 무시</button><button class="chip" id="wShuf">문제 섞기</button></div>
+    <div class="acc" id="wAcc"></div>
+  </div>
+  <div class="panel"><h3 id="wTitle"></h3><p class="muted" id="wDesc"></p><div id="wBody"></div>
+  <div class="row" style="margin-top:12px"><button class="btn red" id="wGrade">채점</button><button class="btn alt" id="wReveal">정답 보기</button><button class="btn alt" id="wReset">다시 풀기</button><span class="muted" id="wScore"></span></div></div>
+</section>
+
+<!-- COUNTRIES -->
+<style>
+.reg h3{margin-top:14px}
+.ctab td:last-child{font-weight:800}
+.hidecap .ctab .cap{filter:blur(7px);cursor:pointer}
+</style>
+<section class="view" id="v-countries">
+  <div class="panel"><h2>스페인어권 나라와 수도 (p.21)</h2>
+  <p class="muted">교과서 21쪽 활동표 순서 그대로예요. 수도를 가리고 하나씩 눌러 확인해 보세요.</p>
+  <div class="row"><button class="btn alt" id="capHide" aria-pressed="false">수도 가리기</button><a class="btn red" href="#write" id="capWrite" style="text-decoration:none">수도 직접 쓰기 →</a></div></div>
+  <div class="panel reg" id="capList"></div>
+  <div class="panel"><h3>외우기 팁</h3><ul>
+  <li>나라 이름 = 수도 이름에 "Ciudad de": <b>Ciudad de México, Ciudad de Guatemala, Ciudad de Panamá</b></li>
+  <li>이름 비슷한 짝: El Salvador → <b>San Salvador</b> / Chile → <b>Santiago</b> de Chile</li>
+  <li>볼리비아는 수도가 둘: <b>Sucre</b>(헌법상) · <b>La Paz</b>(행정)</li>
+  <li>악센트 주의: Méxic<b>o</b>→<b>México</b>, Panam<b>á</b>, Per<b>ú</b>, Bogot<b>á</b>, Asunci<b>ó</b>n, San Jos<b>é</b></li>
+  <li>La Habana(쿠바)는 <b>H</b>가 있어요 (소리는 안 남)</li></ul></div>
+</section>
+
+<!-- IRREG -->
+<section class="view" id="v-irreg">
+  <div class="panel"><h2>불규칙 동사 총정리</h2><p class="muted">시험 범위에 나오는 불규칙 동사를 유형별로 모았어요. 빨간 글씨가 규칙과 다른 부분이에요. 다 외웠으면 <a href="#drill">동사 훈련</a>에서 타이핑으로 확인!</p></div>
+  <div id="irrList"></div>
+</section>
+
+<!-- CLOCK -->
+<style>
+.clockgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}
+.clockgrid svg{width:100%;max-width:260px}
+.ans{font-size:clamp(22px,4vw,30px);min-height:1.4em}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.nums button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;min-height:60px}
+.nums b{display:block;font-size:20px;color:var(--red)}
+@media(max-width:600px){.clockgrid{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<section class="view" id="v-clock">
+  <div class="panel">
+    <h2>몇 시예요? ¿Qué hora es?</h2>
+    <div class="clockgrid">
+      <svg id="clk" viewBox="0 0 200 200" aria-label="시계"></svg>
+      <div>
+        <p class="muted" id="clkDigital"></p>
+        <p class="ans es" id="clkAns"></p>
+        <div class="row"><button class="btn gold" id="clkShow">정답 보기</button><button class="btn red" id="clkNext">다음 시각</button><button class="btn alt" id="clkSay">🔊</button></div>
+      </div>
+    </div>
+    <div class="tip"><b>규칙</b> 1시만 <b>Es la una</b>, 나머지는 <b>Son las + 숫자</b>. 30분까지는 <b>y</b>(더하기), 31분부터는 다음 시에서 <b>menos</b>(빼기). 15분 = <b>cuarto</b>, 30분 = <b>media</b>, 정각 = <b>en punto</b>. 오전/오후/밤: <b>de la mañana / de la tarde / de la noche</b>.</div>
+  </div>
+  <div class="panel"><h2>숫자 0–30</h2><p class="muted">눌러서 단어 확인 · 다시 누르면 가리기</p><div class="nums" id="nums"></div></div>
+</section>
+
+<!-- ART -->
+<style>
+.painters{display:grid;gap:14px}
+.ptr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.sw{border-radius:12px;min-height:130px;position:relative;overflow:hidden}
+.sw span{position:absolute;left:8px;bottom:6px;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 3px #0008}
+.ptr h3{margin:0 0 4px}
+.works{margin:.3em 0;padding:0;list-style:none;display:grid;gap:6px}
+.works a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--gold2);min-height:44px}
+.tag{display:inline-block;background:var(--gold2);border-radius:6px;padding:1px 8px;font-size:13px;margin:0 4px 4px 0}
+@media(max-width:600px){.ptr{grid-template-columns:1fr}.sw{min-height:70px}}
+</style>
+<section class="view" id="v-art">
+  <div class="panel"><h2>스페인의 화가 (p.122–123)</h2><p class="muted">시대 순서 외우기: 그레코 → 벨라스케스 → 고야 → 피카소 → 달리 ("그벨고피달")</p></div>
+  <div class="painters" id="painters"></div>
+  <div class="panel" style="margin-top:16px"><h3>한 줄 비교표</h3><div class="scroll" id="artTable"></div></div>
+</section>
+
+<!-- WRONG -->
+<section class="view" id="v-wrong">
+  <div class="panel"><h2>오답노트</h2><p class="muted">퀴즈에서 틀린 문제가 여기에 쌓여요. 맞히면 사라집니다.</p><div class="row"><button class="btn red" id="wQuiz">오답만 다시 풀기</button><button class="btn alt" id="wClear">비우기</button></div></div>
+  <div id="wList"></div>
+</section>
+
+</div></main>
+
+<script>
+{
+/* ---------- storage ---------- */
+const S={get(k,d){try{const v=localStorage.getItem('esp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('esp_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+
+/* ---------- units ---------- */
+const ul=n=>n===9?'화가':n===8?'프린트':'L'+n;
+const UNITS=[
+ {n:1,t:'스페인어의 발음',s:'알파벳·발음·인사'},
+ {n:2,t:'Buenos días',s:'이름·인사'},
+ {n:3,t:'¿De dónde eres?',s:'ser·국적·규칙동사'},
+ {n:4,t:'¿Dónde está el perro?',s:'hay·위치'},
+ {n:5,t:'¿Qué hora es?',s:'시간·ir a'},
+ {n:6,t:'¿Qué día es hoy?',s:'날짜·요일'},
+ {n:7,t:'계절만',s:'primavera…'},
+ {n:8,t:'학교 프린트',s:'프린트 정리'},
+ {n:9,t:'스페인 화가',s:'p.122–123'}
+];
+
+/* ---------- vocab: es | ko | unit ---------- */
+const VOC=`hola|안녕|2|1,2,3
+buenos días|(아침·오전) 안녕하세요|1|1,2,3
+buenas tardes|(오후) 안녕하세요|1|1,2
+buenas noches|(밤) 안녕하세요 / 잘 자|1|1,2
+adiós|잘 가, 안녕히 가세요|1|1
+chao|안녕(헤어질 때)|1|1
+hasta luego|나중에 봐|1|1,2
+hasta mañana|내일 봐|1|1
+hasta pronto|곧 봐|1|1
+nos vemos|또 보자|1|1
+llamarse|이름이 ~이다|2|2,3
+y|그리고|2|2
+mucho|많은, 많이|2|2,3,4
+gusto|기쁨, 즐거움|2|1,2,3
+mucho gusto|만나서 반가워요|2|2,3
+encantado / encantada|반가워요(남/여 화자)|2|2
+amigo|친구|2|1,2,5
+muy|매우|2|2,3,5,6
+bien|잘, 좋게|2|1,2,3,4,5
+gracias|고맙습니다|2|2
+¿qué tal?|어때? 잘 지내?|2|2,6
+nombre|이름|2|2,3
+profesor|선생님|2|2,4
+día|날, 낮|2|1,2,3,6
+tarde|오후|2|1,2,5
+noche|밤|2|1,2,5
+hablar|말하다|3|1,2,3,4,5,6
+español|스페인어; 스페인의, 스페인 사람|3|1,3,4,6
+dónde|어디|3|3,4
+¿de dónde eres?|너는 어디 출신이니?|3|3
+Corea del Sur|대한민국|3|3
+por cierto|그건 그렇고|3|3
+cómo|어떻게|3|1,2,3,6
+país|나라, 국가|3|3,4
+bonito|아름다운|3|3
+turístico|관광의|3|3
+divertido|재미있는|3|3
+beber|마시다|3|3,4
+vivir|살다|3|3
+coreano / coreana|한국의, 한국 사람|3|3
+alemán / alemana|독일의, 독일 사람|3|3
+mexicano / mexicana|멕시코의, 멕시코 사람|3|3
+chileno / chilena|칠레의, 칠레 사람|3|3
+colombiano / colombiana|콜롬비아의, 콜롬비아 사람|3|3
+argentino / argentina|아르헨티나의, 아르헨티나 사람|3|3
+caja|상자|4|4
+regalo|선물|4|4
+nuevo|새로운|4|4
+escuela|학교|4|4,5
+libro|책|4|4,5
+bolígrafo|볼펜|4|4
+carta|편지|4|4
+hambre|허기, 배고픔|4|4
+bocadillo|스페인식 샌드위치|4|4,5
+cocina|부엌|4|4
+mesa|탁자, 책상|4|4
+silla|의자|4|4
+cama|침대|4|4
+mochila|배낭, 책가방|4|4
+gorra|(챙 있는) 모자|4|1,4
+perro|개|4|4,5
+gato|고양이|4|1,4
+zumo|주스|4|1,4
+agua|물|4|4
+hay|~이 있다|4|4,6
+encima de|~ 위에|4|4
+debajo de|~ 아래에|4|4
+al lado de|~ 옆에|4|4
+delante de|~ 앞에|4|4
+detrás de|~ 뒤에|4|4
+dentro de|~ 안에|4|4
+fuera de|~ 밖에|4|4
+cerca de|~ 가까이에|4|1,4,5
+lejos de|~에서 멀리|4|4
+es que|그게 말이야, 왜냐하면|4|4,6
+¿por qué?|왜?|4|3,4,5,6
+hora|시각, 시간|5|5
+abrir|열다|5|5
+banco|은행|5|4,5
+entonces|그러면|5|5
+necesitar|필요하다|5|5
+salir|나가다, 출발하다|5|5
+todavía|아직|5|5
+hacer|하다, 만들다|5|5,6
+ver|보다, 만나다|5|1,5
+luego|이후에, 나중에|5|1,2,5
+nada|아무것도 (아니다)|5|5
+cenar|저녁을 먹다|5|5
+juntos|함께|5|5,6
+idea|생각, 아이디어|5|1,5
+desayunar|아침을 먹다|5|5
+comer|먹다, 점심을 먹다|5|5
+dormir|자다|5|5
+llegar|도착하다|5|5
+ir de compras|쇼핑하러 가다|5|5
+por la mañana|오전에|5|5,6
+por la tarde|오후에|5|5
+por la noche|밤에|5|5
+mañana|내일; 아침·오전|5|1,5,6
+fecha|날짜|6|3,6
+ánimo|힘! 파이팅(힘, 활력)|6|6
+saber|알다, (방법을 알아서) ~할 줄 알다|6|6
+difícil|어려운|6|6
+poder|~할 수 있다|6|6
+querer|원하다, ~하고 싶다|6|1,6
+examen|시험|6|1,6
+inglés|영어|6|6
+un poco|조금|6|6
+¡Cómo no!|물론이지!|6|1,3,6
+no hay problema|문제없어|6|6
+cumpleaños|생일|6|6
+de verdad|진짜로|6|6
+fiesta|축제, 파티|6|6
+tarta|케이크|6|6
+vale|좋아, 오케이|6|6
+hoy|오늘|6|6
+pasado mañana|모레|6|6
+fin de semana|주말|6|6
+¡Felicidades!|축하해!|6|6
+¡Feliz cumpleaños!|생일 축하해!|6|6
+lunes|월요일|6|6
+martes|화요일|6|6
+miércoles|수요일|6|6
+jueves|목요일|6|6
+viernes|금요일|6|6
+sábado|토요일|6|6
+domingo|일요일|6|6
+enero|1월|6|6
+febrero|2월|6|6
+marzo|3월|6|6
+abril|4월|6|6
+mayo|5월|6|6
+junio|6월|6|6
+julio|7월|6|6
+agosto|8월|6|6
+septiembre|9월|6|6
+octubre|10월|6|6
+noviembre|11월|6|6
+diciembre|12월|6|6
+primavera|봄|7
+verano|여름|7
+otoño|가을|7
+invierno|겨울|7
+estación|계절|7
+yo|나|1|1,5,6
+tú|너|1|1,2,3,5
+usted (Ud.)|당신(존칭)|1|1,3
+él|그(남자)|1|1,3
+ella|그녀|1|1,3
+nosotros / nosotras|우리들(남/여)|1|1,3,5
+vosotros / vosotras|너희들(남/여)|1|1,3
+ustedes (Uds.)|당신들|1|1
+ellos / ellas|그들 / 그녀들|1|1,3
+no|아니요; ~않다(부정)|1|1,3,5,6
+sí|네, 응|3|3,4,5,6
+mal|나쁘게, 잘 못|1|1
+¡Qué bueno!|정말 좋다!|1|1,2,3,4
+¿Cómo estás?|어떻게 지내?|1|1,2,3
+saludo|인사|0
+pronunciación|발음|0
+plaza|광장|0
+beso|입맞춤, 뽀뽀|1|1
+dos besos|볼을 두 번 맞대는 인사|1|1
+estudiar|공부하다|1|1,5,6
+practicar|연습하다|1|1,2,3,4,5,6
+escribir|쓰다|1|1,2,3,4,5,6
+viajar|여행하다|1|1,2,3,4,5,6
+restaurante|식당, 레스토랑|1|1,4
+café|커피; 카페|1|1
+pan|빵|1|1
+casa|집|1|1,4,5,6
+cosa|사물, 것, 일|1|1
+cerca|가까이에|1|1,4,5
+gimnasio|체육관|1|1,4
+general|일반적인|1|1
+gordo|뚱뚱한, 두꺼운|1|1
+civil|시민의, 민간의|1|1
+amor|사랑|1|1
+edad|나이|1|1
+idea|생각|5|1,5
+isla|섬|1|1
+ojo|눈(신체)|1|1
+oro|금|1|1
+uva|포도|1|1
+uno|하나, 1|1|1,4,5
+boca|입|1|1
+calle|거리, 도로|1|1
+coche|자동차|1|1,4
+cultura|문화|1|1
+centro|중심, 중앙|1|1
+ciudad|도시|1|1,3,4
+doctor|의사, 박사|1|1
+fútbol|축구|1|1,5,6
+fruta|과일|1|1
+gato|고양이|1|1,4
+gente|사람들|1|1
+girar|돌다, 회전하다|1|1
+guerra|전쟁|1|1,4
+guía|안내인, 가이드|1|1
+hijo / hija|아들 / 딸|1|1,4
+jamón|하몬(스페인식 햄)|1|1,2,4,5
+jugo|주스(라틴아메리카)|1|1
+kilo|킬로그램|1|1
+lago|호수|1|1
+luz|빛|1|1
+malo|나쁜|1|1
+mujer|여자, 부인|1|1
+novio / novia|남자친구 / 여자친구|1|1
+niño / niña|어린아이(남/여)|1|1,4
+padre|아버지|1|1,6
+pero|그러나|1|1
+problema|문제 (남성명사!)|1|1,6
+rey|왕|1|1,6
+guitarra|기타(악기)|1|1
+sala|거실|1|1
+señor|~씨(남자), 신사|1|1
+té|차(마시는 차)|1|1
+tigre|호랑이|1|1
+vino|포도주, 와인|1|1
+voz|목소리|1|1
+extranjero|외국의; 외국인|1|1
+xilófono|실로폰|1|1
+ya|이미, 벌써|1|1
+zoo|동물원|1|1
+llover|비가 오다|1|1
+leer|읽다|2|2,3,4,5,6
+cuál|어느 것, 무엇|2|2,3
+tu|너의|2|2,6
+¿Cuál es tu nombre?|네 이름이 뭐니?|2|2
+vocabulario|어휘, 단어|2|2,3,4,5,6
+sí|네, 응|3|3,4,5,6
+pues|그럼, 글쎄, 그런데|3|3,5,6
+oh|오!|3|3
+cuenta|계정; 계산|3|3
+contraseña|비밀번호|3|3
+apellido|성(姓)|3|3
+dirección|주소; 방향|3|3
+correo electrónico|이메일, 전자우편|3|3
+fecha de nacimiento|생년월일|3|3
+nacimiento|탄생, 출생|3|3
+volver|돌아가다|3|3
+su|그의, 그녀의, 당신의|3|3,6
+Sr. (señor)|~씨, ~님(남성 존칭)|3|3
+Sra. (señora)|~부인, ~씨(여성 존칭)|3|3
+Alemania|독일|3|3
+España|스페인|3|1,3
+Corea|한국|3|3,5
+México|멕시코|3|1,3
+inglés / inglesa|영국의, 영국 사람; 영어|6|6
+en|~에, ~에서, ~안에|4|4,5,6
+clase|수업, 교실|4|4
+este / esta|이 (남성/여성)|4|4
+para|~을 위해, ~에게 주려고|4|4,6
+entrar (en)|(~에) 들어가다, 입학하다|4|4
+ah|아!|4|4
+mamá|엄마|4|4
+madre|어머니|4|4,5,6
+tener|가지다 (tengo, tienes, tiene…)|4|4
+aquí|여기|4|4,5
+ahora|지금|4|4
+blusa|블라우스|4|4
+habitación|방|4|4
+estudiante|학생|4|4
+mi / mis|나의|4|4,5,6
+mercado|시장|4|4
+grande|큰|4|4
+chico / chica|소년 / 소녀|4|4
+farmacia|약국|4|4
+parte|부분, 지역|4|4
+hospital|병원|4|4
+biblioteca|도서관|4|4
+bar|바, 술집|4|4
+museo|박물관, 미술관|4|4
+hotel|호텔|4|4
+cine|영화관, 영화|4|4
+capital|수도|4|4
+gafas|안경|4|4
+portátil|노트북; 휴대용의|4|4
+parque|공원|4|4
+dibujo|그림|4|4
+entre|~ 사이에|4|4
+dentro|안에|4|4
+encima|위에|4|4
+lado|옆, 측면|4|4
+castellano|카스티야어(=스페인어)|4|4
+chupar|빨다, 핥다|4|4
+máscara|가면, 탈|4|4
+guerrilla|게릴라 (guerra + -illa)|4|4
+El Niño|아기 예수; 엘니뇨 현상|4|1,4
+televisión|텔레비전|5|5
+con|~와 함께|5|5
+buena idea|좋은 생각|5|1,5
+especial|특별한|5|5
+nada especial|특별한 거 없어|5|5
+en casa|집에|5|4,5,6
+tren|기차|5|5
+autobús|버스|5|5
+avión|비행기|5|5
+barco|배(선박)|5|5
+puerta|문|5|5
+horario|시간표, 스케줄|5|5
+visitar|방문하다|5|5
+abuelo / abuela|할아버지 / 할머니|5|5
+amiga|친구(여자)|5|5
+media|절반 → y media 30분|5|5
+cuarto|4분의 1 → y cuarto 15분|5|5
+menos|빼기, ~ 전 (menos diez 10분 전)|5|5
+en punto|정각|5|5
+navegar por Internet|인터넷 서핑하다|5|5
+cafetería|카페|5|5
+jugar al fútbol|축구하다|5|5,6
+jugar|놀다, 경기하다|5|5,6
+película|영화|5|5
+ver una película|영화를 보다|5|5
+leer unos libros|책을 몇 권 읽다|5|4,5
+¿A qué hora…?|몇 시에 ~해?|5|5
+de la mañana|오전의 (시각 뒤)|5|1,5,6
+de la tarde|오후의 (시각 뒤)|5|1,5
+de la noche|밤의 (시각 뒤)|5|1,5
+feliz|행복한|6|6
+poco|적은; 조금|6|6
+si|만약 ~라면|6|6
+problema|문제|6|1,6
+también|~도 역시|6|6
+preparar|준비하다|6|6
+perfecto|완벽한|6|6
+nadar|수영하다|6|6
+cocinar|요리하다|6|6
+conducir|운전하다|6|6
+bailar|춤추다|6|6
+semana|주, 일주일|6|6
+importante|중요한|6|6
+más importante|가장 중요한|6|6
+para mí|나에게는|6|6
+porque|왜냐하면|6|6
+cuándo|언제|6|6
+cuántos|몇 개의, 얼마나|6|6
+¿Cuándo es tu cumpleaños?|네 생일은 언제야?|6|6
+¿Qué tal si…?|~하는 게 어때?|6|6
+¿Por qué no…?|~하지 않을래? (제안)|6|3,5,6
+le|그(녀)에게, 당신에게|6|6
+Navidad|크리스마스|6|6
+San Valentín|밸런타인데이|6|6
+Día de la Madre|어머니의 날|6|6
+Día del Padre|아버지의 날|6|6
+Día de los Reyes Magos|동방박사의 날(1월 6일)|6|6
+Día de los Santos Inocentes|성 무고한 아기들의 날(12월 28일, 만우절 같은 날)|6|6
+día de la semana|요일|6|6
+las cuatro estaciones del año|일 년의 사계절|7
+chico / chica|소년 / 소녀|8
+inteligente|똑똑한|8
+comprar|사다|8
+manzana|사과|8
+amable|친절한|8
+ventana|창문|8
+abierto|열린|8
+cerrado|닫힌|8
+negro|검은|8
+mapa|지도 (남성! el mapa)|8
+sofá|소파|8
+cómodo|편안한|8
+idioma|언어 (남성! el idioma)|8
+moto|오토바이 (여성! la moto)|8
+rápido|빠른|8
+león|사자 (복수 leones)|8
+flor|꽃 (여성)|8
+jardín|정원|8
+tío / tía|삼촌 / 이모·고모|8
+abogado|변호사|8
+nieto|손자|8
+nervioso|긴장한|8
+contento|기쁜, 만족한|8
+copa|(굽 있는) 잔, 컵|8
+simpático|상냥한, 친절한|8
+antipático|불친절한, 비호감인|8
+trabajador|부지런한|8
+perezoso|게으른|8
+sincero|솔직한|8
+tímido|수줍은|8
+alto|키 큰|8
+bajo|키 작은|8
+guapo|잘생긴, 예쁜|8
+feo|못생긴|8
+joven|젊은|8
+viejo|늙은, 오래된|8
+pequeño|작은|8
+soltero|미혼의|8
+casado|기혼의|8
+enfadado|화난|8
+preocupado|걱정하는|8
+tranquilo|차분한, 평온한|8
+enfermo|아픈|8
+sano|건강한|8
+cansado|피곤한|8
+limpio|깨끗한|8
+sucio|더러운|8
+ocupado|바쁜|8
+libre|한가한, 자유로운|8
+listo|준비된 (estar listo)|8
+aula|교실|8
+reloj|시계|8
+escritor|작가|8
+azul|파란|8
+médico|의사|8
+estar de vacaciones|휴가 중이다|8
+escuchar|듣다|8
+música|음악|8
+trabajar|일하다|8
+vender|팔다|8
+comprender|이해하다|8
+lección|과, 수업|8
+asistir (a)|(~에) 참석하다|8
+leche|우유|8
+café con leche|카페라테, 우유 넣은 커피|8
+todos los días|매일|8
+baño|화장실, 욕실|8
+interesante|흥미로운|8
+zapato|신발|8
+antiguo|오래된, 옛날의|8
+hermano / hermana|형제 / 자매|8
+llave|열쇠|8
+ordenador|컴퓨터|8
+bicicleta|자전거|8
+rojo|빨간|8
+blanco|하얀|8
+medicina|의학, 약|8
+este (방위)|동쪽 (el este)|8
+oeste|서쪽 (el oeste)|8
+norte|북쪽 (el norte)|8
+noreste|북동쪽|8
+noroeste|북서쪽|8
+sureste|남동쪽|8
+suroeste|남서쪽|8
+Francia|프랑스|8
+Japón|일본|8
+Marruecos|모로코|8
+Portugal|포르투갈|8
+China|중국|8
+baile|춤|8
+causa|원인|8
+reina|여왕|8
+Europa|유럽|8
+heroico|영웅적인|8
+viaje|여행|8
+cuaderno|공책|8
+fuego|불|8
+diario|일기|8
+triunfo|승리|8
+cuidado|조심|8
+siempre|항상|8
+como siempre|늘 그렇듯이|8
+¡Superbién!|정말 좋아!|8
+así así|그저 그래|8
+más o menos|그럭저럭|8
+estar en exámenes|시험 기간이다|8
+¡Buena suerte!|행운을 빌어!|8
+señora|부인, ~씨(여성)|8
+guapa|예쁜 (여성)|8
+compañera de piso|룸메이트(여)|8
+estudiante de arte|미술 전공 학생|8
+¿verdad?|그렇지?, 맞지?|8
+igualmente|저도요, 마찬가지로|8
+¡Qué bien!|잘됐다! 좋다!|8
+mundo|세계|8
+diversidad|다양성|8
+lengua|언어|8
+importante|중요한|8
+nacional|국가의|8
+oficial|공식의|8
+lugar|장소 (algunos lugares 몇몇 지역)|8
+Estados Unidos|미국|8
+mucha gente|많은 사람들|8
+nativo|토착의, 원주민의|8
+del mismo modo|마찬가지로|8
+otro|다른|8
+además de|~ 외에도|8
+se habla(n)|~가 쓰이다(말해지다)|8`.split('\n').reduce((acc,l)=>{const[es,ko,u,us]=l.split('|');const ex=acc.find(v=>v.es===es);if(ex){if(!ex.us.includes(+u))ex.us.push(+u)}else acc.push({id:acc.length,es,ko,u:+u,us:(us||u).split(',').map(Number)});return acc},[]).filter(v=>v.u);
+
+/* ---------- key lines (본문 핵심 문장) ---------- */
+const LINES={
+1:[['Hola. ¿Cómo estás?','안녕. 어떻게 지내?'],['Yo estoy bien.','나는 잘 지내.'],['No estoy bien.','나는 잘 못 지내.'],['¡Qué bueno!','정말 좋다!'],['Hasta mañana.','내일 봐.']],
+2:[['¿Cómo te llamas?','너 이름이 뭐니?'],['Me llamo Julio. ¿Y tú?','내 이름은 훌리오야. 너는?'],['Mucho gusto.','만나서 반가워.'],['Encantado.','반가워.(남자가 말할 때)'],['¡Hola, buenos días! ¿Qué tal?','안녕, 좋은 아침! 잘 지내?'],['Muy bien. ¿Y tú?','아주 잘 지내. 너는?'],['Bien, gracias.','잘 지내, 고마워.'],['¿Cuál es tu nombre?','네 이름은 뭐니?']],
+3:[['¡Hablas español!','너 스페인어 하는구나!'],['¿De dónde eres?','너는 어디 출신이니?'],['Soy de Corea del Sur.','나는 한국 출신이야.'],['Soy de España. Soy español.','나는 스페인 출신이야. 나는 스페인 사람이야.'],['Por cierto, ¿cómo es España?','그건 그렇고, 스페인은 어때?'],['Es un país bonito y turístico.','아름답고 관광하기 좋은 나라야.'],['Somos mexicanos.','우리는 멕시코 사람이야.']],
+4:[['¿Qué es esta caja?','이 상자는 뭐야?'],['Es un regalo para Luisa.','루이사를 위한 선물이야.'],['Es que Luisa entra en una nueva escuela.','그게, 루이사가 새 학교에 입학하거든.'],['¿Qué hay en la caja?','상자 안에 뭐가 있어?'],['Hay un libro, unos bolígrafos y una carta.','책 한 권, 볼펜 몇 자루, 편지 한 통이 있어.'],['Mamá, ¡tengo hambre!','엄마, 배고파요!'],['¿Dónde está el bocadillo?','샌드위치 어디 있어요?'],['Está encima de la mesa.','탁자 위에 있어.'],['Están al lado del bocadillo.','(그것들은) 샌드위치 옆에 있어.']],
+5:[['¿A qué hora abre el banco?','은행은 몇 시에 열어?'],['Abre a las nueve.','9시에 열어.'],['¿Qué hora es?','몇 시야?'],['Son las ocho y veinte.','8시 20분이야.'],['Entonces no necesito salir todavía.','그러면 아직 나갈 필요 없네.'],['¿Qué vas a hacer mañana?','내일 뭐 할 거야?'],['Voy a ver a Alicia a las dos de la tarde.','오후 2시에 알리시아를 만날 거야.'],['Voy a salir con el perro por la mañana.','오전에 개랑 산책 나갈 거야.'],['Nada especial. Voy a estar en casa.','특별한 건 없어. 집에 있을 거야.'],['¿Cenamos juntos?','저녁 같이 먹을래?']],
+6:[['¿Qué fecha es hoy?','오늘 며칠이야?'],['Hoy es 8 de abril.','오늘은 4월 8일이야.'],['El día 14 es el examen de inglés.','14일이 영어 시험이야.'],['¿Sabes hablar inglés?','너 영어 할 줄 알아?'],['Sí, sé hablar un poco.','응, 조금 할 줄 알아.'],['¿Qué tal si estudiamos juntos en mi casa?','우리 집에서 같이 공부하는 게 어때?'],['¿Podemos estudiar en tu casa?','너희 집에서 공부할 수 있어?'],['¡Cómo no! No hay problema.','물론이지! 문제없어.'],['¿Qué día es hoy?','오늘 무슨 요일이야?'],['Hoy es jueves.','오늘은 목요일이야.'],['Su cumpleaños es el 1 de junio.','그녀의 생일은 6월 1일이야.'],['Yo le quiero hacer una fiesta.','나는 그녀에게 파티를 해 주고 싶어.'],['¿Por qué no preparamos una tarta?','우리 케이크 준비하는 게 어때?'],['¿A cuántos estamos hoy?','오늘 며칠이야?']],
+8:[['Buenos días, profesora.','안녕하세요, 선생님.'],['¿Cómo está usted?','어떻게 지내세요?(존칭)'],['Estoy muy bien. Y tú, ¿cómo estás?','아주 잘 지내. 너는 어떻게 지내?'],['¡Hola, guapa! ¿Qué tal?','안녕, 예쁜이! 잘 지내?'],['Bien, como siempre.','늘 그렇듯 잘 지내.'],['Buenas noches, señora Pilar. ¿Cómo está Ud.?','안녕하세요, 필라르 부인. 어떻게 지내세요?'],['Así así.','그저 그래.'],['¿Por qué?','왜?'],['Porque estoy en exámenes.','시험 기간이라서.'],['¡Buena suerte, amigo!','행운을 빌어, 친구야!'],['Soy estudiante de arte.','나는 미술 전공 학생이야.'],['Soy mexicano.','나는 멕시코 사람이야.'],['¡Qué bien! Mi compañera de piso es mexicana también.','잘됐다! 내 룸메이트도 멕시코 사람이야.'],['Es muy simpática.','그녀는 아주 친절해.'],['¿Cómo es Corea?','한국은 어때?'],['No es grande, pero es un país muy bonito.','크지는 않지만 아주 아름다운 나라야.'],['Eres alemana, ¿verdad?','너 독일 사람이지, 그렇지?'],['Sí, soy de Berlín.','응, 나는 베를린 출신이야.'],['Encantada. — Igualmente.','반가워. — 나도.'],['El idioma español es una lengua muy importante.','스페인어는 매우 중요한 언어다.'],['En muchos países hablan español.','많은 나라에서 스페인어를 말한다.'],['En España, además de español o castellano, se hablan también otras lenguas.','스페인에서는 스페인어(카스티야어) 외에도 다른 언어들이 쓰인다.'],['En América Latina se hablan también lenguas nativas.','라틴아메리카에서는 원주민 언어들도 쓰인다.'],['Utang está jugando uno.','우탕이 우노를 하고 있다.']],
+7:[['¿Qué tiempo hace en verano?','여름에는 날씨가 어때?'],['En España es invierno pero en mi país es verano.','스페인은 겨울이지만 우리나라는 여름이야.'],['Ahora es otoño en Corea.','지금 한국은 가을이야.'],['En primavera hay muchas flores.','봄에는 꽃이 많아.']]
+};
+
+/* ---------- verbs ---------- */
+const P=['yo','tú','usted/él/ella','nosotros/as','vosotros/as','ustedes/ellos/ellas'];
+const VERBS={
+ estar:{u:1,k:'~이다(상태)·~에 있다(위치)',f:['estoy','estás','está','estamos','estáis','están']},
+ llamarse:{u:2,k:'이름이 ~이다',f:['me llamo','te llamas','se llama','nos llamamos','os llamáis','se llaman']},
+ ser:{u:3,k:'~이다(국적·성격·직업·출신)',f:['soy','eres','es','somos','sois','son']},
+ hablar:{u:3,k:'말하다 (-ar 규칙)',f:['hablo','hablas','habla','hablamos','habláis','hablan']},
+ beber:{u:3,k:'마시다 (-er 규칙)',f:['bebo','bebes','bebe','bebemos','bebéis','beben']},
+ vivir:{u:3,k:'살다 (-ir 규칙)',f:['vivo','vives','vive','vivimos','vivís','viven']},
+ ir:{u:5,k:'가다',f:['voy','vas','va','vamos','vais','van']},
+ ver:{u:5,k:'보다, 만나다',f:['veo','ves','ve','vemos','veis','ven']},
+ salir:{u:5,k:'나가다, 출발하다',f:['salgo','sales','sale','salimos','salís','salen']},
+ saber:{u:6,k:'알다, ~할 줄 알다',f:['sé','sabes','sabe','sabemos','sabéis','saben']},
+ poder:{u:6,k:'~할 수 있다',f:['puedo','puedes','puede','podemos','podéis','pueden']},
+ querer:{u:6,k:'원하다, ~하고 싶다',f:['quiero','quieres','quiere','queremos','queréis','quieren']},
+ tener:{u:4,k:'가지다 (tener hambre 배고프다)',f:['tengo','tienes','tiene','tenemos','tenéis','tienen']},
+ hacer:{u:5,k:'하다, 만들다',f:['hago','haces','hace','hacemos','hacéis','hacen']},
+ dormir:{u:5,k:'자다',f:['duermo','duermes','duerme','dormimos','dormís','duermen']},
+ jugar:{u:5,k:'놀다, 경기하다',f:['juego','juegas','juega','jugamos','jugáis','juegan']}
+};
+const vtable=names=>`<table><thead><tr><th>주어</th>${names.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${P.map((p,i)=>`<tr><td>${p}</td>${names.map(n=>`<td><b>${VERBS[n].f[i]}</b></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* ---------- unit content ---------- */
+const NUMW=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve','treinta'];
+
+/* ---------- word dictionary (모든 단어 뜻) ---------- */
+const low=w=>w.toLowerCase();
+const DICT={};
+const addD=(w,m)=>{w=low(w);if(!DICT[w])DICT[w]=m};
+const FUNC={el:'그 (정관사, 남성 단수)',la:'그 (정관사, 여성 단수) / 그녀를',los:'그 (정관사, 남성 복수)',las:'그 (정관사, 여성 복수)',un:'하나의 (부정관사, 남성)',una:'하나의 (부정관사, 여성)',unos:'몇몇의 (남성 복수)',unas:'몇몇의 (여성 복수)',de:'~의, ~에서, ~출신',del:'de + el',al:'a + el',a:'~에, ~로, ~에게 / (시각) ~시에 / 사람 목적어 앞',en:'~에, ~에서, ~안에',y:'그리고',o:'또는',para:'~을 위해',por:'~때문에, ~에 (por la mañana 오전에)',con:'~와 함께',que:'~하는 것, ~라고',qué:'무엇, 무슨 / 얼마나(감탄)',mi:'나의',mis:'나의 (복수)',tu:'너의',su:'그의, 그녀의, 당신의',me:'나를, 나에게',te:'너를, 너에게',se:'자신을, 자신에게',le:'그(녀)에게',no:'아니요, ~않다',sí:'네, 응',muy:'매우',es:'ser (él/ella/usted) ~이다',son:'ser (ellos/ellas/ustedes) ~이다 / Son las… (시각)',hay:'~이 있다',esta:'이 (여성)',este:'이 (남성)',ese:'그 (남성)',esa:'그 (여성)',cómo:'어떻게',dónde:'어디',cuál:'어느 것',cuándo:'언제',cuántos:'몇 개, 며칠',tal:'그런 (¿Qué tal? 어때?)',pero:'그러나',también:'~도 역시',todavía:'아직',ahora:'지금',aquí:'여기',ya:'이미',algo:'무언가',nada:'아무것도',mucha:'많은 (여성)',muchas:'많은 (여성 복수)',muchos:'많은 (남성 복수)',buen:'좋은 (남성명사 앞 bueno의 단축)',buena:'좋은 (여성)',bueno:'좋은',buenos:'좋은 (남성 복수)',buenas:'좋은 (여성 복수)',especial:'특별한',juntos:'함께',casa:'집',mamá:'엄마',ánimo:'힘내!',vale:'좋아',pues:'그럼, 글쎄',entonces:'그러면',luego:'이후에',cierto:'확실한 (por cierto 그건 그렇고)',verdad:'진실 (de verdad 진짜로)',idea:'생각',interesante:'흥미로운',además:'게다가',hace:'hacer (3인칭 단수) — 날씨: Hace frío 춥다',tiempo:'날씨; 시간',frío:'추위',calor:'더위',viento:'바람',paraguas:'우산',llevas:'llevar (tú) 가지고 다니다',va:'ir (él/ella) 간다',temperatura:'온도',grados:'도 (온도 단위, 복수)',razón:'이성 (tener razón 네 말이 맞아)',tomamos:'tomar (nosotros) 마시다',tienes:'tener (tú) 가지다',tengo:'tener (yo) 가지다',tiene:'tener (él/ella) 가지다',flores:'꽃 (flor의 복수)',ahí:'거기',hasta:'~까지 (Hasta mañana 내일 봐)',sur:'남쪽 (Corea del Sur 대한민국)',mañana:'내일 / 오전'};
+Object.entries(FUNC).forEach(([w,m])=>m&&addD(w,m));
+VOC.forEach(v=>{v.es.split(' / ').forEach(p=>{const w=p.replace(/[¡!¿?.,…()]/g,'').trim();if(w&&!/\s/.test(w))addD(w,v.ko)})});
+Object.entries(VERBS).forEach(([k,v])=>{addD(k,v.k);v.f.forEach((f,i)=>{const w=f.split(' ').pop();addD(w,`${k} (${P[i]}) — ${v.k}`)})});
+const FORMS={estudiamos:'estudiar (nosotros) 공부하다',hablas:'hablar (tú) 말하다',llamas:'llamarse (tú) → te llamas 네 이름은',llamo:'llamarse (yo) → me llamo 내 이름은',entra:'entrar (él/ella) 들어가다, 입학하다',abre:'abrir (él/ella) 연다',abren:'abrir (ellos) 연다',necesito:'necesitar (yo) 필요하다',cenamos:'cenar (nosotros) 저녁 먹다',comes:'comer (tú) 먹다',cenas:'cenar (tú) 저녁 먹다',llega:'llegar (él/ella) 도착하다',preparamos:'preparar (nosotros) 준비하다',estudiamos2:'',sabes:'saber (tú) 알다',libros:'책들',bolígrafos:'볼펜들',gatos:'고양이들',chicos:'소년들, 아이들',bancos:'은행들',amigos:'친구들',abuelos:'조부모님',mexicanos:'멕시코 사람들',españoles:'스페인 사람들',coches:'자동차들',farmacias:'약국들',estudiantes:'학생들',profesores:'선생님들',días:'날들 (buenos días 좋은 아침)',tardes:'오후 (buenas tardes)',noches:'밤 (buenas noches)',vemos:'ver (nosotros) → nos vemos 또 보자',nueva:'새로운 (여성)',bonita:'아름다운 (여성)',española:'스페인 여자; 스페인의',chilena:'칠레 여자; 칠레의',colombiana:'콜롬비아 여자; 콜롬비아의',encantada:'반가워요 (여자가 말할 때)',encantado:'반가워요 (남자가 말할 때)',hola:'안녕',ocho:'8',nueve:'9',veinte:'20',dos:'2',cinco:'5',catorce:'14',hambre:'배고픔 (tener hambre 배고프다)',fiesta:'파티, 축제',profesor:'선생님',amiga:'친구(여)'};
+Object.entries(FORMS).forEach(([w,m])=>m&&addD(w,m));
+NUMW.forEach((w,i)=>addD(w,'숫자 '+i));
+const strip0=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const lookup=w=>{const l=low(w);return DICT[l]||DICT[l.replace(/s$/,'')]||DICT[l.replace(/es$/,'')]||null};
+const glossify=t=>t.split(/(\s+)/).map(tok=>{const m=tok.match(/^([¡¿"“]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)(.*)$/);if(!m)return esc(tok);const g=lookup(m[2]);return esc(m[1])+(g?`<button class="w" data-g="${esc(g)}">${esc(m[2])}</button>`:esc(m[2]))+esc(m[3])}).join('');
+const glossRow=t=>{const seen=new Set();return (t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]).filter(w=>{const l=low(w);if(seen.has(l))return false;seen.add(l);return lookup(w)}).map(w=>`<span><b>${esc(w)}</b> ${esc(lookup(w))}</span>`).join('')};
+
+const NOTE={
+1:`<h3>스페인어 기본 상식</h3><ul><li>세계에서 4번째로 많이 쓰는 언어(영어·중국어·힌디어 다음), 5억 명 이상 사용</li><li>UN 등 국제기구 공용어, 스페인·라틴아메리카 등 <b>21개국</b> 공식어, 미국 히스패닉 5천만 명 이상</li><li><b>ñ</b>는 스페인어에만 있는 글자 (España, niño)</li></ul>
+<h3>발음 핵심</h3><table><tr><th>글자</th><th>규칙</th><th>예</th></tr>
+<tr><td>c</td><td>c+a,o,u = [k] / c+e,i = [θ·s]</td><td>casa, cosa / centro, ciudad</td></tr>
+<tr><td>g</td><td>g+a,o,u = [g] / g+e,i = [x](ㅎ) / gu+e,i = [g]</td><td>gato / gente, girar / guerra, guía</td></tr>
+<tr><td>h</td><td>묵음 (소리 안 남)</td><td>hola, hijo</td></tr>
+<tr><td>j</td><td>[x] 목 안쪽 ㅎ</td><td>jamón, jugo</td></tr>
+<tr><td>b = v</td><td>같은 소리 [b]</td><td>boca, vino</td></tr>
+<tr><td>ñ</td><td>[ɲ] 냐·뇨</td><td>España, niño</td></tr>
+<tr><td>ll · ch</td><td>고유 음가 (ㅈ/ㅇ계열, ㅊ)</td><td>llover, coche</td></tr>
+<tr><td>r · rr</td><td>단어 처음 r과 rr은 굴리는 소리</td><td>rey, guitarra / pero</td></tr>
+<tr><td>q</td><td>que, qui = [k] (u 소리 안 남)</td><td>querer, quien</td></tr>
+<tr><td>z</td><td>[θ·s]</td><td>zoo, zumo</td></tr>
+<tr><td>x</td><td>[ks] / [s] / 멕시코 등 [x]</td><td>examen / xilófono / México</td></tr>
+<tr><td>k · w</td><td>외래어에만 사용</td><td>kilo, whisky</td></tr></table>
+<div class="tip"><b>밑줄 발음 같은 것 연결 문제</b> casa–cosa–gato([k],[g] 계열), general–gimnasio([x]), cerca–civil([θ])처럼 c·g 뒤 모음을 꼭 확인!</div>
+<h3>강세 규칙</h3><ul><li>모음, n, s로 끝나면 → 끝에서 <b>두 번째</b> 음절 (amigo, hablan)</li><li>n, s 외의 자음으로 끝나면 → <b>마지막</b> 음절 (español, hablar)</li><li>악센트(´)가 있으면 → 그 음절 (café, bolígrafo)</li></ul>
+<h3>인사말</h3><table><tr><th>평소 인사</th><th>헤어질 때</th></tr><tr><td>Hola / Buenos días(오전) / Buenas tardes(오후) / Buenas noches(밤)</td><td>Adiós / Chao / Hasta luego / Hasta mañana / Hasta pronto / Nos vemos</td></tr></table>
+<h3>estar 동사 — 상태·위치</h3>${vtable(['estar'])}
+<h3>문장의 종류</h3><ul><li>평서문: 주어 + 동사 (동사는 주어에 따라 변함) — Yo estoy bien.</li><li>의문문: 앞 <b>¿</b> 뒤 <b>?</b> — ¿Ud. está bien? / ¿Cómo estás tú?</li><li>부정문: 동사 앞 <b>no</b> — No estoy bien.</li><li>감탄문: 앞 <b>¡</b> 뒤 <b>!</b> — ¡Qué bueno!</li></ul>
+<h3>문화</h3><ul><li><b>도스 베소스(dos besos)</b>: 볼을 맞대는 인사, dos=2번, besos=뽀뽀. 여자끼리·남녀 간에 주로, 남자끼리는 보통 악수</li><li><b>광장(plaza)</b>: 도시·마을 중심, 주변에 시청·성당·카페·식당·상점. 산책·만남·공연의 공간 (빌바오 누에바 광장, 세비야 스페인 광장)</li></ul>`,
+2:`<h3>처음 만났을 때 — encantado는 말하는 사람 성·수에 맞춰요</h3><table><tr><th>화자</th><th>단수</th><th>복수</th></tr><tr><td>남성</td><td>encantado</td><td>encantados (남성들 / 남녀 섞임)</td></tr><tr><td>여성</td><td>encantada</td><td>encantadas</td></tr></table><div class="tip">Mucho gusto는 성별 상관없이 사용. 대답은 Encantado/a 또는 Igualmente.</div>
+<h3>llamarse 동사</h3>${vtable(['llamarse'])}
+<ul><li>A: ¿Cómo te llamas (tú)? — B: (Yo) me llamo Julio.</li><li>A: ¿Cómo se llama él? — B: (Él) se llama Pedro.</li><li>= ¿Cuál es tu nombre? — Soy Paula.</li></ul>
+<h3>명사의 성</h3><ul><li>-o로 끝나면 대부분 남성: libro, amigo, regalo</li><li>-a로 끝나면 대부분 여성: casa, mesa, caja</li><li>예외 주의: <b>el día</b>(남성), <b>la mano</b>(여성)</li><li>남성 → 여성: -o를 -a로 (amigo → amiga), 자음 끝이면 +a (profesor → profesora)</li></ul>
+<h3>문화 — 스페인의 축제</h3><ul><li><b>라 토마티나(la Tomatina)</b>: 발렌시아 지방 <b>부뇰(Buñol)</b>, 매년 <b>8월 마지막 주 수요일</b>. 오전 11시 기름 바른 기둥 꼭대기의 하몬(jamón)을 따면 시작. 약 1시간 토마토 던지기, 토마토만·으깬 뒤 던지기 규칙</li><li><b>산 페르민(San Fermín)</b>: 북동쪽 <b>팜플로나(Pamplona)</b>, <b>7월 6~14일</b>. 7일부터 매일 아침 8시 소와 투우장까지 달리는 <b>엔시에로(encierro)</b>. 흰 옷 + 빨간 손수건·띠. 3세기 말 주교 산 페르민을 기림</li></ul>`,
+3:`<h3>ser 동사 — 출신·국적·성격·특징</h3>${vtable(['ser'])}
+<div class="tip"><b>ser vs estar</b> ser = 변하지 않는 본질(¿Cómo eres? 너 어떤 사람이야? / ¿Cómo es España?) · estar = 지금 상태·위치(¿Cómo estás? 잘 지내?)</div>
+<h3>출신 묻기</h3><ul><li>¿De dónde eres? — Soy de + 나라. (Soy de Corea del Sur.)</li><li>Soy + 국적형용사. (Soy coreano/coreana.)</li></ul>
+<h3>국적 형용사 (성·수 일치!)</h3><table><tr><th>나라</th><th>남성</th><th>여성</th><th>복수</th></tr><tr><td>Corea</td><td>coreano</td><td>coreana</td><td>coreanos/as</td></tr><tr><td>España</td><td>español</td><td>española</td><td>españoles/as</td></tr><tr><td>Alemania</td><td>alemán</td><td>alemana</td><td>alemanes/as</td></tr><tr><td>México</td><td>mexicano</td><td>mexicana</td><td>mexicanos/as</td></tr><tr><td>Chile</td><td>chileno</td><td>chilena</td><td>chilenos/as</td></tr><tr><td>Colombia</td><td>colombiano</td><td>colombiana</td><td>colombianos/as</td></tr><tr><td>Argentina</td><td>argentino</td><td>argentina</td><td>argentinos/as</td></tr></table><div class="warn">자음으로 끝나는 español·alemán은 여성형에 <b>-a</b>를 붙이고 alemán은 악센트가 사라져요 (alemana).</div>
+<h3>규칙동사 현재형</h3>${vtable(['hablar','beber','vivir'])}
+<div class="tip">어미만 외우기: -ar: o, as, a, amos, áis, an / -er: o, es, e, emos, éis, en / -ir: o, es, e, <b>imos, ís</b>, en</div>
+<h3>문화 — 라틴아메리카의 축제</h3><ul><li><b>죽은 자들의 날(Día de Muertos)</b>: 멕시코, <b>11월 1~2일</b>. 초콜릿·설탕 해골 사탕에 고인 이름을 적어 제단에. 원주민 믿음 + 가톨릭 신앙이 섞임. 유네스코 무형유산</li><li><b>인티 라이미(Inti Raymi)</b>: 케추아어로 인티=태양, 라이미=축제 → ‘태양의 축제’. <b>6월 24일</b> 페루 <b>쿠스코</b>와 <b>삭사이와만</b> 요새. 잉카 전통 복장 행렬</li></ul>`,
+4:`<h3>관사</h3><table><tr><th></th><th>남성 단수</th><th>여성 단수</th><th>남성 복수</th><th>여성 복수</th></tr><tr><td>정관사 (그)</td><td>el</td><td>la</td><td>los</td><td>las</td></tr><tr><td>부정관사 (하나의·몇몇)</td><td>un</td><td>una</td><td>unos</td><td>unas</td></tr></table><div class="tip">축약: <b>de + el = del</b> (al lado del bocadillo), <b>a + el = al</b>. la·los·las는 축약 안 함.</div>
+<h3>hay vs estar — 시험 단골!</h3><table><tr><th>hay (존재: ~이 있다)</th><th>estar (위치: ~은 …에 있다)</th></tr><tr><td>불특정한 것 / 처음 말하는 것<br>hay + <b>un/una/unos/unas</b>, 숫자, 무관사<br>Hay un libro. Hay dos bolígrafos. Hay zumo y agua.<br>단수·복수 모두 <b>hay</b> 하나</td><td>특정한 것 / 이미 아는 것<br><b>el/la/los/las</b>, 고유명사, 소유사 + estar<br>El libro está en la mesa. Julia está en la escuela.<br>주어 수에 맞춰 está / están</td></tr></table>
+<ul><li>¿Qué hay en la caja? — 상자 안에 뭐가 있어?</li><li>¿Dónde está el perro? — 그 개는 어디 있어?</li></ul>
+<h3>위치 표현 (+ de)</h3><table><tr><td>encima de 위</td><td>debajo de 아래</td><td>delante de 앞</td><td>detrás de 뒤</td></tr><tr><td>dentro de 안</td><td>fuera de 밖</td><td>al lado de 옆</td><td>cerca de 가까이 / lejos de 멀리</td></tr><tr><td colspan="4">en ~에(안·위) · entre A y B A와 B 사이</td></tr></table>
+<div class="tip">tener hambre = 배고프다 (Tengo hambre.) · ¿Por qué? 왜? — Es que… 그게 말이야(이유)</div>
+<h3>문화 — 스페인어 사용 인구 및 국가</h3><ul><li>모국어 사용국 <b>21개국</b>(미국 자치령 푸에르토리코 포함), 약 5억 명. 스페인·적도 기니·대부분의 라틴아메리카</li><li>스페인 공식어 6가지: castellano, gallego, valenciano, vasco, catalán, aranés. 우리가 español이라 부르는 건 카스티야 지방의 <b>castellano</b></li><li>브라질 등 몇 나라는 스페인어 안 씀. 볼리비아·페루는 <b>케추아어</b>(잉카 제국 공용어)도 공식어, 파라과이는 <b>과라니어</b>도 공식어</li></ul>
+<h3>누리집 검색 ① 생활 속 스페인어</h3><ul><li><b>Chupa Chups</b>: chupar(빨다, 핥다)에서. 꽃 모양 로고는 <b>살바도르 달리</b> 디자인</li><li><b>máscara</b>: 탈, 가면 → 마스카라</li><li><b>guerrilla</b>: guerra(전쟁) + 축소 접미사 -illa</li><li><b>El Niño</b>: 페루·칠레 연안 해수 온난화, 12월 말(크리스마스) → 아기 예수. 반대 현상은 La Niña</li><li>Los Ángeles = 천사들, Las Vegas = 광야 (옛 멕시코 땅)</li></ul>`,
+5:`<h3>시간 말하기</h3><ul><li>¿Qué hora es? — <b>Es la una</b>. / <b>Son las</b> dos, tres…</li><li>y cinco(5분) · y cuarto(15분) · y media(30분) · menos diez(10분 전) · menos cuarto(15분 전) · en punto(정각)</li><li>Son las nueve menos cuarto. = 8시 45분</li><li>de la mañana(오전) · de la tarde(오후) · de la noche(밤) ← 시각과 함께<br>por la mañana / tarde / noche ← 시각 없이 "오전에"</li><li>¿A qué hora…? 몇 시에 ~해? — <b>A las</b> nueve. / <b>A la</b> una.</li></ul>
+<h3>ir · ver · salir</h3>${vtable(['ir','ver','salir'])}
+<div class="warn">salir는 yo만 불규칙: <b>salgo</b>. ver는 yo가 <b>veo</b>, vosotros는 악센트 없는 <b>veis</b>.</div>
+<h3>미래 표현: ir a + 동사원형 (~할 것이다)</h3><ul><li>Voy a ver la televisión. 나는 TV를 볼 거야.</li><li>¿Qué vas a hacer mañana? 내일 뭐 할 거야?</li><li>Vamos a cenar juntos. 우리 같이 저녁 먹자/먹을 거야.</li></ul>
+<div class="tip">사람을 목적어로 쓸 때는 <b>a</b>가 붙어요: Voy a ver <b>a</b> Alicia. / visitar <b>a</b> mis abuelos</div>
+<h3>숫자 0–30</h3><p>${NUMW.map((w,i)=>i+' '+w).join(' · ')}</p><div class="warn">악센트 있는 숫자: dieciséis, veintidós, veintitrés, veintiséis</div>
+<h3>문화 — 스페인의 음식</h3><ul><li><b>추로스(churros)</b>: 반죽을 막대 모양으로 튀김, 아침·간식, 따뜻한 초콜릿에 찍어 먹음</li><li><b>파에야(paella)</b>: 쌀·고기·해산물·채소, <b>사프란</b>으로 노란색. <b>발렌시아</b>에서 시작. 오징어 먹물을 넣으면 paella negra</li><li><b>보카디요(bocadillo)</b>: 바게트 샌드위치 (de jamón, de calamares, de tortilla de patatas)</li><li><b>타파스(tapas)</b>: 술안주·간단한 음식. <b>tapar(덮다)</b>에서 유래, 잔 입구를 음식으로 덮어 벌레를 막았다는 설. ir de tapas</li></ul>`,
+6:`<h3>날짜 묻고 답하기</h3><ul><li>¿Qué fecha es hoy? / ¿A cuántos estamos hoy? — 오늘 며칠이야?</li><li>Hoy es 8 de abril. / Estamos a 8 de abril.</li><li>Su cumpleaños es <b>el</b> 1 de junio. (날짜 앞 el)</li><li>¿Cuándo es tu cumpleaños? — Mi cumpleaños es el … de …</li></ul>
+<h3>요일 (소문자로 씀!)</h3><table><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr><td>lunes</td><td>martes</td><td>miércoles</td><td>jueves</td><td>viernes</td><td>sábado</td><td>domingo</td></tr></table><div class="tip">달력 약자: 수요일은 martes와 헷갈리지 않게 <b>X</b>. ¿Qué día es hoy? — Hoy es jueves. · hoy 오늘 / mañana 내일 / pasado mañana 모레 / fin de semana 주말</div>
+<h3>월</h3><p>enero · febrero · marzo · abril · mayo · junio · julio · agosto · septiembre · octubre · noviembre · diciembre</p>
+<h3>saber · poder · querer (+ 동사원형)</h3>${vtable(['saber','poder','querer'])}
+<ul><li><b>saber</b> + 원형: (배워서) ~할 줄 안다 — ¿Sabes hablar inglés? Sí, sé hablar un poco.</li><li><b>poder</b> + 원형: (가능·허락) ~할 수 있다 — ¿Podemos estudiar en tu casa?</li><li><b>querer</b> + 원형: ~하고 싶다 — Yo le quiero hacer una fiesta.</li></ul><div class="warn">어간 변화: poder o→<b>ue</b>, querer e→<b>ie</b> (nosotros·vosotros는 그대로!). saber의 yo는 <b>sé</b>.</div>
+<h3>제안·축하 표현</h3><ul><li>¿Qué tal si + 동사? ~하는 게 어때? / ¿Por qué no + 동사? ~하지 않을래?</li><li>¡Felicidades! 축하해! / ¡Feliz cumpleaños! 생일 축하해! / ¡Ánimo! 힘내!</li><li>¡Cómo no! 물론이지! / Vale, perfecto. 좋아, 완벽해.</li></ul>
+<h3>스페인 주요 기념일 (활동)</h3><p>Día de los Reyes Magos(1/6 동방박사의 날) · San Valentín(2/14) · Día del Padre(3/19) · Día de la Madre(5월 첫 일요일) · San Fermín(7/7) · Navidad(12/25) · Día de los Santos Inocentes(12/28 만우절 같은 날)</p>
+<h3>문화 — 라틴아메리카의 음식</h3><ul><li><b>토르티야(tortilla)</b>: 옥수숫가루·밀가루 반죽을 얇게 구운 빵 → 나초, 타코, 부리토, 퀘사디야 (멕시코)</li><li><b>타코(taco)</b>: 토르티야에 고기·해산물·채소·치즈, 멕시코 전통</li><li><b>세비체(ceviche)</b>: <b>페루</b> 대표, 해산물을 레몬·라임즙에 재워 차갑게</li><li><b>아사도(asado)</b>: <b>아르헨티나</b> 가우초 요리, 숯불에 소금 뿌려 굽는 고기</li><li><b>마테(mate)</b>: <b>과라니족</b>에서 유래, 아르헨티나·우루과이. 한 잔·한 빨대로 나눠 마심 = 친구로 환대</li></ul>`,
+7:`<h3>사계절 (las cuatro estaciones del año)</h3><table><tr><th>봄</th><th>여름</th><th>가을</th><th>겨울</th></tr><tr><td class="es">la primavera</td><td class="es">el verano</td><td class="es">el otoño</td><td class="es">el invierno</td></tr></table>
+<ul><li>primavera만 <b>여성</b>(la), 나머지는 남성(el)</li><li>"~에" = <b>en</b> + 계절: en verano, en invierno</li><li>¿Qué tiempo hace en verano? — 여름엔 날씨가 어때?</li><li>남반구는 계절이 반대: En España es invierno pero en Argentina es verano. (12월)</li></ul>
+<div class="tip">otoño의 <b>ñ</b>, primavera의 철자(prima-vera) 서술형 주의!</div>`,
+8:`<div class="tip">선생님 프린트 내용 정리예요. 문제는 <a href="#write">직접 쓰기</a> 탭에서 풀 수 있어요.</div>
+<h3>강세 규칙 (음절 = 모음)</h3><ol><li>자음(n, s 제외)으로 끝나면 → <b>마지막 음절</b>: ca<u>lor</u>, espa<u>ñol</u></li><li>모음이나 n, s로 끝나면 → <b>끝에서 두 번째</b>: <u>ca</u>sa, <u>no</u>che, <u>te</u>nis, e<u>xa</u>men</li><li>강세 부호가 있으면 → <b>그 자리</b>: d<u>í</u>a, adi<u>ó</u>s</li></ol>
+<h3>이중모음 — 두 모음이 한 음절</h3><p>강모음 <b>a, e, o</b> / 약모음 <b>i, u</b>. 강+약, 약+강, 약+약은 이중모음(한 음절). <b>강+강은 각각 따로 음절!</b> 이중모음 안에서는 <b>강모음</b>에 강세(약+약이면 뒤 모음).</p>
+<div class="scroll"><table><tr><th>강+약</th><th>예</th><th>약+강</th><th>예</th></tr><tr><td>ai</td><td>b<u>ai</u>le 춤</td><td>ia</td><td>v<u>ia</u>je 여행</td></tr><tr><td>au</td><td>c<u>au</u>sa 원인</td><td>ua</td><td>c<u>ua</u>derno 공책</td></tr><tr><td>ei</td><td>r<u>ei</u>na 여왕</td><td>ie</td><td>f<u>ie</u>sta 축제</td></tr><tr><td>eu</td><td><u>Eu</u>ropa 유럽</td><td>ue</td><td>f<u>ue</u>go 불</td></tr><tr><td>oi</td><td>her<u>oi</u>co 영웅적인</td><td>io</td><td>diar<u>io</u> 일기</td></tr><tr><td>ou</td><td>(거의 없음)</td><td>uo</td><td>antig<u>uo</u> 오래된</td></tr><tr><td colspan="2">약+약: iu — tr<u>iu</u>nfo 승리</td><td colspan="2">약+약: ui — c<u>ui</u>dado 조심</td></tr></table></div>
+<p class="muted">삼중모음(약+강+약): iai, iei, uai, uei — 예: estudiáis, Paraguay</p>
+<h3>관사·명사의 성 — 프린트 함정</h3><ul><li><b>el</b> mapa, <b>el</b> idioma, <b>el</b> día, <b>el</b> problema (-a로 끝나도 남성)</li><li><b>la</b> moto, <b>la</b> foto (줄임말이라 -o여도 여성), <b>la</b> mano</li><li><b>la</b> flor, <b>la</b> clase, <b>la</b> lección (-ión은 여성)</li><li>복수: 자음 끝은 <b>-es</b>, 악센트 주의 → león → <b>leones</b>, lección → lecciones, sofá → <b>sofás</b></li><li>형용사도 성·수 일치: La casa es bonit<b>a</b>. Unos chicos son simpátic<b>os</b>.</li><li>부정관사: un(남) una(여) unos(남·복) unas(여·복) — Necesito <b>un</b> coche negro. María compra <b>unas</b> casas.</li></ul>
+<h3>ser vs estar</h3><table><tr><th>ser = 본질·변하지 않는 속성</th><th>estar = 일시적 상태·위치</th></tr><tr><td>Mi tío es abogado. / Ellas son coreanas. / Somos estudiantes.<br><b>성격</b>: inteligente, simpático↔antipático, trabajador↔perezoso, sincero, tímido<br><b>생김새</b>: alto↔bajo, guapo↔feo, joven↔viejo, grande↔pequeño<br><b>신분</b>: soltero↔casado</td><td>ADP están muy nerviosos. / Mi amigo y yo estamos en escuela. / Estoy muy contento. / La copa está en la habitación.<br><b>감정·몸</b>: enfadado, preocupado↔tranquilo, enfermo↔sano, cansado<br><b>사물 상태</b>: abierto↔cerrado, limpio↔sucio, ocupado↔libre<br><b>관용</b>: estar listo(준비됨), estar de vacaciones(휴가 중)</td></tr></table>
+<div class="tip">Martín y Lucía <b>son</b> médicos(직업), pero ahora <b>están</b> de vacaciones(지금 상태). López vive en Barcelona, pero ahora <b>está</b> en Ibiza(위치).</div>
+<h3>규칙동사 (-ar/-er/-ir) 프린트 동사</h3><p>estudiar, escuchar, trabajar, comprar(-ar) · vender, comprender, beber(-er) · vivir, abrir, asistir(-ir)</p><div class="warn">Ella y tú = vosotros → abr<b>ís</b> · Marcos y yo = nosotros → compr<b>amos</b> · Carlos y María = ellos → comprend<b>en</b></div>
+<h3>hay vs estar</h3><p>hay + 관사 없음 / un·una / 숫자 / muchos·algunos — En la mesa hay un libro. Hay tres restaurantes.<br>estar + el·la·los·las / mi·tu·su / este·ese — El libro está en la mesa. Mis amigos están en el cine. Tu coche está delante de la casa.</p>
+<h3>지시형용사 (이·그·저)</h3><table><tr><th></th><th>남성</th><th>여성</th><th>남성 복수</th><th>여성 복수</th></tr><tr><td>이 (나 가까이)</td><td>este</td><td>esta</td><td>estos</td><td>estas</td></tr><tr><td>그 (너 가까이)</td><td>ese</td><td>esa</td><td>esos</td><td>esas</td></tr><tr><td>저 (둘 다 멀리)</td><td>aquel</td><td>aquella</td><td>aquellos</td><td>aquellas</td></tr></table>
+<h3>소유형용사 (뒤 명사에 성·수 일치!)</h3><table><tr><th></th><th>단수 명사</th><th>복수 명사</th></tr><tr><td>나의</td><td>mi</td><td>mis</td></tr><tr><td>너의</td><td>tu</td><td>tus</td></tr><tr><td>그의·그녀의·당신의</td><td>su</td><td>sus</td></tr><tr><td>우리들의</td><td>nuestro / nuestra</td><td>nuestros / nuestras</td></tr><tr><td>너희들의</td><td>vuestro / vuestra</td><td>vuestros / vuestras</td></tr><tr><td>그들의·당신들의</td><td>su</td><td>sus</td></tr></table><div class="warn"><b>nuestra</b> casa (casa가 여성), <b>nuestras</b> profesoras, <b>vuestras</b> bicicletas — 소유자가 아니라 <b>뒤의 명사</b>에 맞춰요!</div>
+<h3>방위</h3><table><tr><td>el norte 북</td><td>el sur 남</td><td>el este 동</td><td>el oeste 서</td></tr><tr><td>el noreste 북동</td><td>el noroeste 북서</td><td>el sureste 남동</td><td>el suroeste 남서</td></tr></table><ul><li>땅 <b>안</b>에 있을 때: <b>en el</b> + 방위 + de — Seúl está en el norte de Corea del Sur. Barcelona está en el noreste de España.</li><li>땅 <b>밖</b>에 있을 때: <b>al</b> + 방위 + de — Francia está al norte de España. Japón está al este de Corea del Sur.</li><li>Madrid está en el centro de España. (중심)</li></ul>
+<h3>독해: El mundo y la diversidad del español</h3><ul><li>스페인어는 많은 나라에서 쓰는 중요한 언어 — 아르헨티나·볼리비아·칠레… 스페인, 적도 기니(아프리카) 등의 국가 공식어</li><li>벨리즈와 미국 일부 지역에서도 많은 사람이 스페인어를 씀</li><li>스페인: español(castellano) 외에 catalán(카탈루냐), gallego(갈리시아), euskera(바스크)</li><li>라틴아메리카: 원주민 언어 guaraní, náhuatl, quechua, aimara 등</li><li>se hablan = (언어가) 쓰인다 · además de = ~외에도 · del mismo modo = 마찬가지로</li></ul>`,
+9:`<p>화가 정리는 <a href="#art">스페인 화가</a> 탭에 있어요.</p>`
+};
+
+/* ---------- painters ---------- */
+const ART=[
+ {n:'엘 그레코',es:'El Greco',y:'1541–1614',c:['#8a1c2b','#2f3d6b','#e3c26d'],tags:['그리스 출신','톨레도','종교화·초상화'],d:'본명 도미니코스 테오토코풀로스, ‘그리스인’이라는 뜻의 별명으로 불림. 크레타섬에서 태어나 스페인 톨레도에 정착해 평생 그곳에서 그림. 선명한 색과 어두운 배경의 대조, 길쭉한 얼굴이 특징.',w:['오르가스 백작의 매장 (El entierro del conde de Orgaz)','성 마우리티우스의 순교 (El martirio de San Mauricio)']},
+ {n:'디에고 벨라스케스',es:'Diego Velázquez',y:'1599–1660',c:['#3b2a20','#9b7b54','#d9cbb0'],tags:['바로크','17세기 황금기','펠리페 4세 궁정 화가'],d:'스페인 회화의 황금기 17세기를 대표하는 거장. 펠리페 4세의 궁정 화가로 왕족 초상화를 다수 그림. 19세기 사실주의·인상주의의 모델이 되었고, 20세기 피카소·달리가 그의 대표 이미지를 재해석하며 경의를 표함.',w:['시녀들 (Las Meninas)','브레다성의 항복 (La rendición de Breda)']},
+ {n:'프란시스코 데 고야',es:'Francisco de Goya',y:'1746–1828',c:['#1d1a17','#b8432f','#e6d3a3'],tags:['낭만주의','벨라스케스와 함께 최고'],d:'스페인의 대표 낭만주의 화가, 벨라스케스와 함께 스페인 최고의 화가로 꼽힘. 종교화·초상화·사실적 풍속화를 많이 그림.',w:['카를로스 4세의 가족 (La familia de Carlos IV)','1808년 5월 3일 (El 3 de mayo de 1808)']},
+ {n:'파블로 피카소',es:'Pablo Ruiz Picasso',y:'1881–1973',c:['#2a2a2a','#7a7a7a','#e8e8e8'],tags:['입체파','말라가 출생','프랑스에서 활동'],d:'스페인 말라가에서 태어나 프랑스에서 활동한 입체파 화가. 독일군의 바스크 마을 폭격을 고발한 <게르니카>로 전쟁의 잔혹함을 이야기함.',w:['게르니카 (Guernica)','아비뇽의 처녀들 (Las señoritas de Avignon)','꿈 (El sueño)']},
+ {n:'살바도르 달리',es:'Salvador Dalí',y:'1904–1989',c:['#d98b2b','#3e7cb1','#f2e2b8'],tags:['초현실주의','카탈루냐 피게라스','프로이트 영향'],d:'카탈루냐 피게라스 출생, 초현실주의 대표 화가이자 판화가·영화 제작가. 프로이트 정신 분석의 영향으로 이상하고 비합리적인 환각을 객관적·사실적으로 표현. (츄파춥스 로고도 달리 디자인!)',w:['기억의 지속 (La persistencia de la memoria)','전쟁의 얼굴 (Cara de la guerra)']}
+];
+
+/* ---------- capitals ---------- */
+const CAP=[['España','Madrid'],['México','Ciudad de México'],['Guatemala','Ciudad de Guatemala'],['El Salvador','San Salvador'],['Honduras','Tegucigalpa'],['Nicaragua','Managua'],['Costa Rica','San José'],['Cuba','La Habana'],['República Dominicana','Santo Domingo'],['Panamá','Ciudad de Panamá'],['Colombia','Bogotá'],['Venezuela','Caracas'],['Ecuador','Quito'],['Perú','Lima'],['Bolivia','Sucre / La Paz'],['Chile','Santiago de Chile'],['Argentina','Buenos Aires'],['Uruguay','Montevideo'],['Paraguay','Asunción']];
+
+/* ---------- handwritten grammar & culture questions: [unit,q,answer,wrong..., explanation] ---------- */
+const GQ=[
+[1,'h의 발음은?','소리 나지 않는다(묵음)','ㅎ 소리','ㅊ 소리','ㄱ 소리','h는 항상 묵음: hola = 올라'],
+[1,'밑줄 친 g의 발음이 gente와 같은 것은? (g를 보세요)','gimnasio','gato','gordo','guerra','g+e,i만 [x](ㅎ). gu+e,i는 [g]'],
+[1,'c의 발음이 cerca의 c와 같은 것은?','civil','casa','cosa','cultura','c+e,i = [θ·s]'],
+[1,'b와 같은 음가를 가지는 글자는?','v','p','f','w','b와 v는 같은 소리'],
+[1,'헤어질 때 하는 인사가 아닌 것은?','Buenos días','Hasta luego','Nos vemos','Chao','Buenos días는 아침 만남 인사'],
+[1,'오후 4시(16:00)에 맞는 인사는?','Buenas tardes','Buenos días','Buenas noches','Buenos tardes','tarde는 여성명사 → Buenas tardes'],
+[1,'의문문을 올바르게 쓴 것은?','¿Cómo estás?','Cómo estás?','¿Cómo estás¿','?Cómo estás¿','앞에 ¿, 뒤에 ?'],
+[1,'k와 w는 언제 쓰나?','외래어 표기할 때만','모든 명사','동사 앞','여성명사','kilo, whisky처럼 외래어'],
+[2,'여자인 Paula가 처음 만난 사람에게 하는 말은?','Encantada.','Encantado.','Encantados.','Encantadas.','말하는 사람이 여성 1명 → encantada'],
+[2,'¿Cómo te llamas? 의 대답으로 알맞은 것은?','Me llamo Emma.','Muy bien.','Soy de España.','Mucho gusto.','llamarse = 이름이 ~이다'],
+[2,'“¿Qué tal?” 에 알맞은 대답은?','Muy bien, gracias.','Me llamo Julio.','Hasta luego.','Soy coreano.','¿Qué tal? = 잘 지내?'],
+[2,'ella + llamarse =','se llama','me llamo','te llamas','se llaman','3인칭 단수 se llama'],
+[2,'남성명사가 아닌 것은?','mano','día','libro','regalo','la mano는 -o로 끝나도 여성 (el día는 -a지만 남성)'],
+[3,'¿De dónde eres? 의 뜻은?','너는 어디 출신이니?','너는 어디 있니?','너는 어떤 사람이니?','너 잘 지내니?','ser de + 장소 = 출신'],
+[3,'“Soy de España.” 와 같은 의미는?','Soy español.','Estoy en España.','Es España.','Somos españoles.','국적 형용사로도 표현'],
+[3,'¿Cómo es España? 의 대답으로 알맞은 것은?','Es un país bonito y turístico.','Estoy bien.','Soy de Corea.','Muy bien, gracias.','ser = 특징 묘사'],
+[3,'¿Cómo estás? 와 ¿Cómo eres? 의 차이로 옳은 것은?','estás는 상태, eres는 성격·특징','둘 다 같은 뜻','estás는 출신, eres는 위치','eres는 기분','estar 상태 / ser 본질'],
+[3,'독일 여자는?','alemana','alemán','alemaña','alemania','alemán → 여성형 alemana (악센트 사라짐)'],
+[3,'nosotros + vivir =','vivimos','vivemos','vivamos','viven','-ir: -imos'],
+[3,'vosotros + beber =','bebéis','bebís','bebáis','beben','-er: -éis'],
+[3,'Ella ___ de Chile.','es','está','eres','son','출신은 ser'],
+[4,'Hay ___ bolígrafo. 빈칸은?','un','el','la','los','hay + 부정관사'],
+[4,'¿Dónde está ___ banco? 빈칸은?','el','un','una','unos','estar + 정관사(특정한 것)'],
+[4,'___ tres chicos en la habitación.','Hay','Están','Está','Es','숫자 + 명사 → hay'],
+[4,'El libro ___ dentro de la caja.','está','hay','es','están','특정한 것(el libro)의 위치 → está'],
+[4,'Julia ___ en la escuela ahora.','está','hay','es','son','고유명사 위치 → estar'],
+[4,'“al lado del bocadillo” 에서 del 은?','de + el','de + la','del은 원래 단어','a + el','de + el = del'],
+[4,'encima de 의 반대는?','debajo de','detrás de','delante de','dentro de','위 ↔ 아래'],
+[4,'delante de 의 반대는?','detrás de','debajo de','fuera de','cerca de','앞 ↔ 뒤'],
+[4,'“Tengo hambre.” 의 뜻은?','배고파요.','목말라요.','추워요.','졸려요.','tener hambre = 배고프다'],
+[4,'“교실에 무엇이 있나요?” 를 스페인어로','¿Qué hay en la clase?','¿Dónde está la clase?','¿Qué es la clase?','¿Cómo está la clase?','존재 → hay'],
+[5,'yo + salir =','salgo','salo','sale','salimos','yo만 불규칙 salgo'],
+[5,'tú + ir =','vas','vais','va','voy','voy, vas, va, vamos, vais, van'],
+[5,'“나는 TV를 볼 거야” 는?','Voy a ver la televisión.','Voy ver la televisión.','Veo a la televisión.','Vamos a ver la televisión.','ir a + 동사원형'],
+[5,'1시 15분은?','Es la una y cuarto.','Son las una y cuarto.','Es la una y media.','Son la una y cuarto.','1시만 Es la una'],
+[5,'Son las nueve menos cuarto. 는 몇 시?','8시 45분','9시 15분','9시 45분','8시 15분','9시에서 15분 전'],
+[5,'¿A qué hora abre el banco? 의 대답은?','Abre a las nueve.','Son las nueve.','Es la nueva.','Está a las nueve.','몇 시에? → a las…'],
+[5,'시각 없이 “오후에” 라고 할 때는?','por la tarde','de la tarde','en la tarde de','a la tarde','시각과 함께면 de la tarde'],
+[5,'Voy a ver ___ Alicia. 빈칸은?','a','en','de','la','사람 목적어 앞 a'],
+[5,'yo + ver =','veo','vo','ve','vemos','ver: veo, ves, ve…'],
+[6,'¿Qué fecha es hoy? 와 같은 뜻은?','¿A cuántos estamos hoy?','¿Qué día es hoy?','¿Qué hora es?','¿Cuántos años tienes?','둘 다 날짜. ¿Qué día…?는 요일'],
+[6,'¿Qué día es hoy? 의 대답은?','Hoy es jueves.','Hoy es 8 de abril.','Son las ocho.','Es verano.','요일 질문'],
+[6,'yo + saber =','sé','sabo','se','sabe','yo만 sé(악센트)'],
+[6,'nosotros + poder =','podemos','puedemos','podamos','pueden','nosotros는 어간 안 바뀜'],
+[6,'tú + querer =','quieres','queres','quiere','queréis','e→ie'],
+[6,'(배워서) 수영할 줄 안다 에 가장 알맞은 동사는?','saber','poder','querer','ser','능력·방법을 앎 → saber'],
+[6,'¡Cómo no! 의 뜻은?','물론이지!','어떻게 안 돼?','아니야!','왜 안 해?','강한 긍정'],
+[6,'달력에서 X 는 무슨 요일?','miércoles','martes','sábado','domingo','martes(M)와 구분하려고 X'],
+[6,'“그녀의 생일은 6월 1일이야” 는?','Su cumpleaños es el 1 de junio.','Su cumpleaños es 1 junio.','Su cumpleaños está el 1 de junio.','Su cumpleaños es el junio 1.','el + 일 + de + 월'],
+[6,'¿Por qué no preparamos una tarta? 의 의미는?','우리 케이크 준비하는 게 어때?','왜 케이크를 준비 안 했어?','케이크를 준비할 수 없어.','케이크는 왜 준비해?','¿Por qué no…? = 제안'],
+[6,'pasado mañana 는?','모레','어제','내일 아침','주말','hoy–mañana–pasado mañana'],
+[7,'여성명사인 계절은?','primavera','verano','otoño','invierno','la primavera'],
+[7,'12월 아르헨티나의 계절은?','verano','invierno','otoño','primavera','남반구라 반대 → 여름'],
+[7,'“가을” 의 올바른 철자는?','otoño','otono','otoñio','otóño','ñ 주의'],
+[2,'라 토마티나가 열리는 곳은?','발렌시아의 부뇰','팜플로나','쿠스코','세비야','8월 마지막 주 수요일'],
+[2,'산 페르민 축제에서 소와 함께 달리는 것은?','엔시에로(encierro)','토마티나','인티 라이미','타파스','7월 6~14일, 팜플로나'],
+[3,'인티 라이미의 뜻은?','태양의 축제','죽은 자들의 날','토마토 축제','달의 축제','케추아어: 인티=태양, 라이미=축제'],
+[3,'죽은 자들의 날은 언제, 어디?','11월 1~2일 멕시코','6월 24일 페루','8월 스페인','7월 아르헨티나','해골 사탕, 원주민+가톨릭'],
+[1,'도스 베소스(dos besos)에 대한 설명으로 옳은 것은?','볼을 맞대며 두 번 하는 인사','남자끼리만 하는 인사','허리를 숙이는 인사','손을 흔드는 인사','남자끼리는 보통 악수'],
+[4,'우리가 español이라 부르는 스페인어의 정식 이름은?','castellano','catalán','gallego','vasco','카스티야 지방 기반'],
+[4,'스페인어 외에 과라니어를 공식어로 쓰는 나라는?','파라과이','페루','브라질','칠레','볼리비아·페루는 케추아어'],
+[4,'츄파춥스 로고를 디자인한 화가는?','살바도르 달리','피카소','고야','엘 그레코','chupar = 빨다'],
+[4,'guerrilla 의 어원은?','guerra + -illa','guerra + -ito','guerrero','gorila','guerra(전쟁) + 축소 접미사'],
+[5,'타파스(tapas)의 유래가 된 동사는?','tapar (덮다)','tomar (마시다)','tocar (만지다)','tapear','잔 입구를 음식으로 덮음'],
+[5,'파에야를 노랗게 만드는 재료는?','사프란','카레','치즈','오징어 먹물','먹물은 paella negra(검은색)'],
+[6,'세비체는 어느 나라 대표 음식?','페루','멕시코','아르헨티나','스페인','해산물 + 레몬·라임즙'],
+[6,'여러 사람이 한 잔을 나눠 마시는 라틴아메리카의 차는?','마테(mate)','아사도','추로스','타코','과라니족 유래, 환대의 의미']
+];
+
+/* ---------- traps ---------- */
+document.getElementById('traps').innerHTML=[
+ '<b>hay</b> + un/una/숫자 ↔ <b>estar</b> + el/la/고유명사 (Hay un libro / El libro está…)',
+ '<b>Es la una</b> (1시만 단수) ↔ <b>Son las</b> dos…',
+ '30분 넘으면 다음 시 + <b>menos</b>: 8:45 = Son las nueve menos cuarto',
+ '<b>encantada</b>는 말하는 사람이 여자일 때',
+ '불규칙 yo: <b>soy · estoy · voy · veo · salgo · sé · puedo · quiero</b>',
+ 'poder <b>ue</b> / querer <b>ie</b> — 단, nosotros·vosotros는 변하지 않음 (podemos, queremos)',
+ 'de + el = <b>del</b>, a + el = <b>al</b> · 사람 목적어 앞 <b>a</b> (ver a Alicia)',
+ '요일·월·국적은 <b>소문자</b> (lunes, abril, coreano) · el día(남), la mano(여), la primavera(여)'
+].map(t=>`<li style="margin:6px 0">${t}</li>`).join('');
+
+/* ---------- progress ---------- */
+let done=S.get('done',{});
+const renderStops=()=>{
+  document.getElementById('stops').innerHTML=UNITS.map(u=>`<a class="stop ${done[u.n]?'done':''}" href="#u${u.n}"><b>${u.n===9?'🎨':u.n===8?'P':u.n}</b><span>${esc(u.s)}</span></a>`).join('');
+  const k=S.get('known',{});const pct=Math.round((Object.values(done).filter(Boolean).length/UNITS.length*50)+(Object.keys(k).filter(x=>k[x]).length/VOC.length*50));
+  document.getElementById('ringArc').setAttribute('stroke-dasharray',(pct*2.64)+' 264');document.getElementById('ringTxt').textContent=pct+'%';
+};
+
+/* ---------- units view ---------- */
+let curUnit=S.get('unit',2);
+const renderUnit=()=>{
+  document.getElementById('unav').innerHTML=UNITS.map(u=>`<button class="chip" data-u="${u.n}" aria-pressed="${u.n===curUnit}">${ul(u.n)}</button>`).join('');
+  const u=UNITS.find(x=>x.n===curUnit);const lines=LINES[curUnit]||[];
+  const vocab=VOC.filter(v=>v.u===curUnit);const also=VOC.filter(v=>v.u!==curUnit&&v.us.includes(curUnit));
+  document.getElementById('unitBox').innerHTML=`<article class="panel unit"><h2>${u.n>=8?'':'Lección '+u.n+' · '}<span class="es">${esc(u.t)}</span></h2>
+  ${lines.length?`<h3>본문 핵심 문장</h3><ul class="lines">${lines.map(l=>`<li><span style="font-weight:800">${glossify(l[0])}</span><span class="ko">${esc(l[1])}</span><button class="say" data-say="${esc(l[0])}" aria-label="듣기">🔊</button><div class="gl">${glossRow(l[0])}</div></li>`).join('')}</ul>`:''}
+  ${NOTE[curUnit]}
+  ${vocab.length?`<h3>이 단원에서 새로 나오는 단어 (${vocab.length}개)</h3><div class="scroll"><table><tbody>${vocab.map(v=>`<tr><td><b>${esc(v.es)}</b></td><td>${esc(v.ko)}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${also.length?`<h3>다른 단원 단어인데 이 단원에도 나와요 (${also.length}개)</h3><div class="scroll"><table><tbody>${also.map(v=>`<tr><td><b>${esc(v.es)}</b></td><td>${esc(v.ko)}</td><td class="muted">처음: ${ul(v.u)}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn ${done[curUnit]?'alt':'gold'}" id="doneBtn">${done[curUnit]?'✓ 다 봤어요 (취소)':'다 봤어요'}</button><button class="btn red" id="unitQuiz">이 단원 퀴즈</button></div></article>`;
+};
+document.getElementById('unav').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;curUnit=+b.dataset.u;S.set('unit',curUnit);location.hash='u'+curUnit});
+document.getElementById('unitBox').addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s)say(s.dataset.say);
+  if(e.target.classList.contains('ko'))e.target.style.filter='none';
+  if(e.target.id==='doneBtn'){done[curUnit]=!done[curUnit];S.set('done',done);renderUnit();renderStops()}
+  if(e.target.id==='unitQuiz'){qSel.units=[curUnit];qSel.types=TYPES.map(t=>t[0]);location.hash='quiz';startQuiz()}
+});
+const hg=document.getElementById('hideGl');hg.addEventListener('click',()=>{const on=hg.getAttribute('aria-pressed')!=='true';hg.setAttribute('aria-pressed',on);document.getElementById('v-units').classList.toggle('hide-gl',on);hg.textContent=on?'단어 풀이 보이기':'단어 풀이 숨기기'});
+const pop=document.createElement('div');pop.id='pop';pop.hidden=true;document.body.appendChild(pop);
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w){pop.hidden=true;return}const r=w.getBoundingClientRect();pop.textContent=w.textContent+' : '+w.dataset.g;pop.hidden=false;pop.style.left=Math.max(8,Math.min(r.left,innerWidth-290))+'px';pop.style.top=(r.bottom+6)+'px';say(w.textContent)});
+window.addEventListener('scroll',()=>{pop.hidden=true},{passive:true});
+const hk=document.getElementById('hideKo');hk.addEventListener('click',()=>{const on=hk.getAttribute('aria-pressed')!=='true';hk.setAttribute('aria-pressed',on);document.getElementById('v-units').classList.toggle('hide-ko',on);hk.textContent=on?'해석 보이기':'해석 가리기'});
+
+/* ---------- flashcards ---------- */
+let known=S.get('known',{});let cUnits=S.get('cUnits',[1,2,3,4,5,6,7,8]);let cDir=false,cBadOnly=false,deck=[],ci=0,flipped=false;
+const buildDeck=()=>{deck=VOC.filter(v=>v.us.some(x=>cUnits.includes(x))&&(!cBadOnly||!known[v.id]));ci=0;flipped=false;renderCard()};
+const renderCard=()=>{
+  document.getElementById('cardUnits').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button class="chip" data-cu="${n}" aria-pressed="${cUnits.includes(n)}">${ul(n)}</button>`).join('');
+  const all=VOC.filter(v=>v.us.some(x=>cUnits.includes(x)));const k=all.filter(v=>known[v.id]).length;
+  document.getElementById('cardStat').textContent=`선택 범위 ${all.length}개 중 ${k}개 알아요 · 지금 덱 ${deck.length?ci+1:0}/${deck.length}`;
+  document.getElementById('cardBar').style.width=(all.length?k/all.length*100:0)+'%';
+  const c=document.getElementById('card');
+  if(!deck.length){c.className='card back';c.innerHTML='<div><div class="big">¡Perfecto! 🎉</div><p>이 범위는 다 알아요. 범위를 넓히거나 "모르는 것만"을 꺼 보세요.</p></div>';return}
+  const v=deck[ci];const front=cDir?v.ko:v.es,back=cDir?v.es:v.ko;
+  c.className='card'+(flipped?' back':'');
+  c.innerHTML=`<span class="small">${ul(v.u)} · ${flipped?'정답':'눌러서 뒤집기'}</span><div class="big ${(!flipped&&!cDir)||(flipped&&cDir)?'es':''}">${esc(flipped?back:front)}</div>`;
+};
+document.getElementById('cardUnits').addEventListener('click',e=>{const b=e.target.closest('[data-cu]');if(!b)return;const n=+b.dataset.cu;cUnits=cUnits.includes(n)?cUnits.filter(x=>x!==n):[...cUnits,n];S.set('cUnits',cUnits);buildDeck()});
+document.getElementById('card').addEventListener('click',()=>{if(!deck.length)return;flipped=!flipped;renderCard()});
+const nextCard=()=>{if(!deck.length)return;ci=(ci+1)%deck.length;flipped=false;renderCard()};
+document.getElementById('cGood').addEventListener('click',()=>{if(!deck.length)return;known[deck[ci].id]=true;S.set('known',known);if(cBadOnly){deck.splice(ci,1);if(ci>=deck.length)ci=0;flipped=false;renderCard()}else nextCard();renderStops()});
+document.getElementById('cBad').addEventListener('click',()=>{if(!deck.length)return;known[deck[ci].id]=false;S.set('known',known);nextCard();renderStops()});
+document.getElementById('cPrev').addEventListener('click',()=>{if(!deck.length)return;ci=(ci-1+deck.length)%deck.length;flipped=false;renderCard()});
+document.getElementById('cSay').addEventListener('click',()=>{if(deck.length)say(deck[ci].es.replace(/\//g,','))});
+document.getElementById('dirBtn').addEventListener('click',e=>{cDir=!cDir;e.target.setAttribute('aria-pressed',cDir);flipped=false;renderCard()});
+document.getElementById('onlyBad').addEventListener('click',e=>{cBadOnly=!cBadOnly;e.target.setAttribute('aria-pressed',cBadOnly);buildDeck()});
+document.getElementById('shuf').addEventListener('click',()=>{deck=shuffle(deck);ci=0;flipped=false;renderCard()});
+document.addEventListener('keydown',e=>{if(location.hash!=='#cards'||e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();document.getElementById('card').click()}if(e.key==='ArrowRight')nextCard();if(e.key==='ArrowLeft')document.getElementById('cPrev').click()});
+
+/* ---------- time helpers ---------- */
+const hourW=h=>h===1?'la una':'las '+NUMW[h];
+const timeES=(h,m)=>{let H=h,txt;if(m<=30){txt=(H===1?'Es ':'Son ')+hourW(H)+(m===0?' en punto':m===15?' y cuarto':m===30?' y media':' y '+NUMW[m])}else{H=h%12+1;const r=60-m;txt=(H===1?'Es ':'Son ')+hourW(H)+(r===15?' menos cuarto':' menos '+NUMW[r])}return txt+'.'};
+
+/* ---------- quiz ---------- */
+const TYPES=[['voc','단어'],['line','본문 해석'],['gram','문법·문화'],['conj','동사 활용'],['time','시간·숫자'],['art','화가'],['cap','수도']];
+let qSel={units:S.get('qUnits',[1,2,3,4,5,6,7,8,9]),types:S.get('qTypes',TYPES.map(t=>t[0])),n:S.get('qN',15)};
+const mk=(q,a,wrong,ex,u)=>({q,a,opts:shuffle([a,...shuffle(wrong.filter(w=>w!==a)).slice(0,3)]),ex,u});
+const gens={
+ voc:u=>{const pool=VOC.filter(v=>v.us.some(x=>u.includes(x)));if(pool.length<4)return null;const v=pick(pool);const others=VOC.filter(x=>x.u===v.u&&x.id!==v.id);const src=others.length>=3?others:VOC;
+   return Math.random()<.5?mk(`“${v.es}” 의 뜻은?`,v.ko,src.map(x=>x.ko),v.es+' = '+v.ko,v.u):mk(`“${v.ko}” 를 스페인어로?`,v.es,src.map(x=>x.es),v.ko+' = '+v.es,v.u)},
+ line:u=>{const us=u.filter(x=>LINES[x]);if(!us.length)return null;const n=pick(us);const l=pick(LINES[n]);const all=Object.values(LINES).flat();
+   return mk(`해석: “${l[0]}”`,l[1],LINES[n].concat(all).map(x=>x[1]),l[0]+' → '+l[1],n)},
+ gram:u=>{const pool=GQ.filter(g=>u.includes(g[0]));if(!pool.length)return null;const g=pick(pool);return mk(g[1],g[2],g.slice(3,6),g[6],g[0])},
+ conj:u=>{const pool=Object.keys(VERBS).filter(k=>u.includes(VERBS[k].u));if(!pool.length)return null;const k=pick(pool),i=Math.floor(Math.random()*6);const f=VERBS[k].f;
+   return mk(`${P[i]} + ${k} = ?`,f[i],f.concat(...Object.values(VERBS).map(v=>v.f[i])),`${k}: ${f.join(', ')}`,VERBS[k].u)},
+ time:u=>{if(!u.includes(5))return null;if(Math.random()<.4){const n=Math.floor(Math.random()*31);return mk(`숫자 ${n} 은?`,NUMW[n],[NUMW[(n+1)%31],NUMW[(n+10)%31],NUMW[(n+20)%31],NUMW[(n+2)%31]],n+' = '+NUMW[n],5)}
+   const h=1+Math.floor(Math.random()*12),m=5*Math.floor(Math.random()*12);const a=timeES(h,m);const w=[timeES(h,(m+15)%60),timeES(h%12+1,m),timeES(h,(60-m)%60),timeES((h+10)%12+1,m)];
+   return mk(`${h}:${String(m).padStart(2,'0')} 는 스페인어로?`,a,w,a,5)},
+ art:u=>{if(!u.includes(9))return null;const p=pick(ART);const r=Math.random();
+   if(r<.4){const w=pick(p.w);return mk(`<${w.split(' (')[0]}> 을 그린 화가는?`,p.n,ART.map(x=>x.n),`${p.n}: ${p.w.join(', ')}`,9)}
+   if(r<.7)return mk(`${p.tags.join(' · ')} — 누구?`,p.n,ART.map(x=>x.n),p.d,9);
+   return mk(`${p.n}의 생몰년은?`,p.y,ART.map(x=>x.y),'순서: 그레코 → 벨라스케스 → 고야 → 피카소 → 달리',9)},
+ cap:u=>{if(!u.includes(1))return null;const c=pick(CAP);return mk(`${c[0]} 의 수도는?`,c[1],CAP.map(x=>x[1]),c[0]+' – '+c[1],1)}
+};
+let QS=[],qi=0,qScore=0,qAnswered=false;
+const renderSetup=()=>{
+  document.getElementById('qUnits').innerHTML=UNITS.map(u=>`<button class="chip" data-qu="${u.n}" aria-pressed="${qSel.units.includes(u.n)}">${ul(u.n)}</button>`).join('');
+  document.getElementById('qTypes').innerHTML=TYPES.map(t=>`<button class="chip" data-qt="${t[0]}" aria-pressed="${qSel.types.includes(t[0])}">${t[1]}</button>`).join('');
+  document.getElementById('qN').innerHTML=[10,15,25,40].map(n=>`<button class="chip" data-qn="${n}" aria-pressed="${qSel.n===n}">${n}문항</button>`).join('');
+};
+document.getElementById('qSetup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.qu){const n=+b.dataset.qu;qSel.units=qSel.units.includes(n)?qSel.units.filter(x=>x!==n):[...qSel.units,n]}
+  if(b.dataset.qt){const t=b.dataset.qt;qSel.types=qSel.types.includes(t)?qSel.types.filter(x=>x!==t):[...qSel.types,t]}
+  if(b.dataset.qn)qSel.n=+b.dataset.qn;
+  S.set('qUnits',qSel.units);S.set('qTypes',qSel.types);S.set('qN',qSel.n);renderSetup()});
+const startQuiz=(preset)=>{
+  if(preset)QS=preset;else{QS=[];const seen=new Set();let guard=0;
+    while(QS.length<qSel.n&&guard++<600){const g=gens[pick(qSel.types)];const q=g&&g(qSel.units);if(q&&!seen.has(q.q)){seen.add(q.q);QS.push(q)}}}
+  if(!QS.length){alertBox('선택한 범위·유형으로 만들 문제가 없어요. 범위를 넓혀 주세요.');return}
+  qi=0;qScore=0;document.getElementById('qSetup').hidden=true;document.getElementById('qBox').hidden=false;renderQ()};
+const alertBox=t=>{const b=document.getElementById('qBox');b.hidden=false;b.innerHTML=`<p>${esc(t)}</p>`};
+document.getElementById('qStart').addEventListener('click',()=>startQuiz());
+const renderQ=()=>{const b=document.getElementById('qBox');qAnswered=false;
+  if(qi>=QS.length){const pct=Math.round(qScore/QS.length*100);b.innerHTML=`<h2>결과</h2><div class="score es">${qScore} / ${QS.length}</div><p>${pct>=90?'¡Excelente! 시험 준비 완료에 가까워요.':pct>=70?'¡Muy bien! 오답노트만 한 번 더.':'¡Ánimo! 틀린 단원 정리부터 다시 보고 오답노트를 풀어 봐요.'}</p><div class="row"><button class="btn red" id="qAgain">새 퀴즈</button><a class="btn alt" href="#wrong" style="text-decoration:none">오답노트</a></div>`;
+    document.getElementById('qAgain').onclick=()=>{document.getElementById('qSetup').hidden=false;b.hidden=true};return}
+  const q=QS[qi];
+  b.innerHTML=`<div class="qhead"><span class="muted">${qi+1} / ${QS.length} · ${ul(q.u)}</span><span class="muted">맞은 개수 ${qScore}</span></div><div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="ex" id="qEx"></div>`;
+};
+let wrongs=S.get('wrong',[]);
+document.getElementById('qBox').addEventListener('click',e=>{const o=e.target.closest('.opt');
+  if(o&&!qAnswered){qAnswered=true;const q=QS[qi];const ok=q.opts[+o.dataset.i]===q.a;
+    document.querySelectorAll('#qBox .opt').forEach(x=>{if(q.opts[+x.dataset.i]===q.a)x.classList.add('right')});if(!ok)o.classList.add('wrong');
+    if(ok){qScore++;wrongs=wrongs.filter(w=>w.q!==q.q)}else if(!wrongs.some(w=>w.q===q.q))wrongs.push({q:q.q,a:q.a,opts:q.opts,ex:q.ex,u:q.u});
+    S.set('wrong',wrongs);
+    document.getElementById('qEx').innerHTML=`<div class="${ok?'tip':'warn'}"><b>${ok?'정답!':'오답 — 정답: '+esc(q.a)}</b><br>${esc(q.ex)}</div><button class="btn red" id="qNext" style="margin-top:8px">다음 →</button>`;
+    document.getElementById('qNext').focus()}
+  if(e.target.id==='qNext'){qi++;renderQ()}
+});
+
+/* ---------- wrong notes ---------- */
+const renderWrong=()=>{wrongs=S.get('wrong',[]);document.getElementById('wList').innerHTML=wrongs.length?wrongs.map(w=>`<div class="panel"><span class="muted">${ul(w.u)}</span><div style="font-weight:800;margin:4px 0">${esc(w.q)}</div><div>정답: <b>${esc(w.a)}</b></div><div class="muted">${esc(w.ex)}</div></div>`).join(''):'<div class="panel">아직 틀린 문제가 없어요. ¡Muy bien!</div>'};
+document.getElementById('wQuiz').addEventListener('click',()=>{if(!wrongs.length)return;location.hash='quiz';startQuiz(shuffle(wrongs).map(w=>({...w,opts:shuffle(w.opts)})))});
+document.getElementById('wClear').addEventListener('click',e=>{if(e.target.dataset.sure){wrongs=[];S.set('wrong',[]);renderWrong();e.target.textContent='비우기';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='정말 비울까요? 한 번 더 누르기'}});
+
+/* ---------- drill ---------- */
+let dVerbs=S.get('dVerbs',Object.keys(VERBS)),dLoose=false,dCur=null,dOk=0,dTot=0;
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const renderDrillChips=()=>{document.getElementById('dVerbs').innerHTML=Object.keys(VERBS).map(k=>`<button class="chip" data-v="${k}" aria-pressed="${dVerbs.includes(k)}">${k}</button>`).join('')};
+const nextDrill=()=>{if(!dVerbs.length){document.getElementById('dQ').textContent='동사를 하나 이상 고르세요';return}const k=pick(dVerbs),i=Math.floor(Math.random()*6);dCur={k,i,a:VERBS[k].f[i]};
+  document.getElementById('dQ').innerHTML=`<span class="muted" style="font-size:15px">${esc(VERBS[k].k)}</span><br><b>${P[i]}</b> + <b class="es" style="color:var(--red)">${k}</b>`;
+  const inp=document.getElementById('dIn');inp.value='';inp.focus();document.getElementById('dEx').innerHTML=''};
+const checkDrill=()=>{if(!dCur)return;const v=document.getElementById('dIn').value.trim().toLowerCase();if(!v)return;dTot++;
+  const ok=v===dCur.a||(dLoose&&strip(v)===strip(dCur.a));const accOnly=!ok&&strip(v)===strip(dCur.a);if(ok)dOk++;
+  document.getElementById('dEx').innerHTML=`<div class="${ok?'tip':'warn'}"><b>${ok?'¡Correcto!':accOnly?'악센트만 틀렸어요 → '+esc(dCur.a):'정답: '+esc(dCur.a)}</b><br>${dCur.k}: ${VERBS[dCur.k].f.join(' · ')}</div>`;
+  document.getElementById('dScore').textContent=`${dOk} / ${dTot} 정답`;setTimeout(nextDrill,ok?900:2600)};
+document.getElementById('dVerbs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.dataset.v;dVerbs=dVerbs.includes(k)?dVerbs.filter(x=>x!==k):[...dVerbs,k];S.set('dVerbs',dVerbs);renderDrillChips();nextDrill()});
+document.getElementById('dLoose').addEventListener('click',e=>{dLoose=!dLoose;e.target.setAttribute('aria-pressed',dLoose)});
+document.getElementById('dCheck').addEventListener('click',checkDrill);
+document.getElementById('dSkip').addEventListener('click',()=>{if(!dCur)return;dTot++;document.getElementById('dEx').innerHTML=`<div class="warn"><b>정답: ${esc(dCur.a)}</b><br>${dCur.k}: ${VERBS[dCur.k].f.join(' · ')}</div>`;document.getElementById('dScore').textContent=`${dOk} / ${dTot} 정답`;setTimeout(nextDrill,2600)});
+document.getElementById('dIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkDrill()});
+document.getElementById('acc').innerHTML=['á','é','í','ó','ú','ñ'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+document.getElementById('acc').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;const i=document.getElementById('dIn');const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+c+i.value.slice(i.selectionEnd??s);i.focus();i.setSelectionRange(s+1,s+1)});
+document.getElementById('vTable').innerHTML=vtable(['ser','estar','llamarse','hablar','beber','vivir'])+vtable(['ir','ver','salir','saber','poder','querer']);
+
+/* ---------- clock ---------- */
+let ch=8,cm=20;
+const drawClock=()=>{const s=document.getElementById('clk');const ha=((ch%12)+cm/60)*30,ma=cm*6;
+  let t=`<circle cx="100" cy="100" r="92" fill="var(--card)" stroke="#c1121f" stroke-width="8"/>`;
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;t+=`<text x="${100+72*Math.sin(a)}" y="${106-72*Math.cos(a)}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${i}</text>`}
+  t+=`<line x1="100" y1="100" x2="${100+45*Math.sin(ha*Math.PI/180)}" y2="${100-45*Math.cos(ha*Math.PI/180)}" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+66*Math.sin(ma*Math.PI/180)}" y2="${100-66*Math.cos(ma*Math.PI/180)}" stroke="#f5b700" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#c1121f"/>`;
+  s.innerHTML=t;document.getElementById('clkDigital').textContent=`${ch}:${String(cm).padStart(2,'0')} — 소리 내어 말해 보고 정답 확인`;document.getElementById('clkAns').textContent=''};
+document.getElementById('clkShow').addEventListener('click',()=>{document.getElementById('clkAns').textContent=timeES(ch,cm)});
+document.getElementById('clkNext').addEventListener('click',()=>{ch=1+Math.floor(Math.random()*12);cm=5*Math.floor(Math.random()*12);drawClock()});
+document.getElementById('clkSay').addEventListener('click',()=>say(timeES(ch,cm)));
+document.getElementById('nums').innerHTML=NUMW.map((w,i)=>`<button data-n="${i}"><b>${i}</b><span>?</span></button>`).join('');
+document.getElementById('nums').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const sp=b.querySelector('span');const show=sp.textContent==='?';sp.textContent=show?NUMW[+b.dataset.n]:'?';if(show)say(NUMW[+b.dataset.n])});
+
+/* ---------- art ---------- */
+document.getElementById('painters').innerHTML=ART.map(p=>`<article class="ptr"><div class="sw" style="background:linear-gradient(135deg,${p.c[0]} 0 40%,${p.c[1]} 40% 72%,${p.c[2]} 72%)"><span>${p.y}</span></div><div><h3>${esc(p.n)} <span class="muted es" style="font-size:15px">${esc(p.es)}</span></h3><div>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p style="margin:.4em 0">${esc(p.d)}</p><div><b>대표작</b> <span class="muted">— 누르면 그림 검색 결과가 새 창으로 열려요</span><ul class="works">${p.w.map(w=>{const es=(w.match(/\(([^)]+)\)/)||[,''])[1];return `<li><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(es+' '+p.es)}" target="_blank" rel="noopener">🖼 ${esc(w)}</a></li>`}).join('')}</ul></div></div></article>`).join('');
+document.getElementById('artTable').innerHTML=`<table><thead><tr><th>화가</th><th>시기</th><th>사조·키워드</th><th>꼭 외울 작품</th></tr></thead><tbody>${ART.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td style="white-space:nowrap">${p.y}</td><td>${esc(p.tags.join(', '))}</td><td>${esc(p.w.map(w=>w.split(' (')[0]).join(', '))}</td></tr>`).join('')}</tbody></table>`;
+
+
+/* ---------- dictionary view ---------- */
+let dU=0;
+const renderDict=()=>{const raw=document.getElementById('dSearch').value.trim();const q=strip0(low(raw));
+  document.getElementById('dUnits').innerHTML=[0,1,2,3,4,5,6,7,8].map(n=>`<button class="chip" data-du="${n}" aria-pressed="${dU===n}">${n?ul(n):'전체'}</button>`).join('');
+  const list=VOC.filter(v=>(!dU||v.us.includes(dU))&&(!q||strip0(low(v.es)).includes(q)||(raw&&v.ko.includes(raw)))).sort((a,b)=>strip0(low(a.es)).replace(/[¡¿]/g,'').localeCompare(strip0(low(b.es)).replace(/[¡¿]/g,'')));
+  document.getElementById('dCount').textContent=list.length+'개 단어';
+  document.getElementById('dList').innerHTML=list.map(v=>`<div><span><b>${esc(v.es)}</b> ${esc(v.ko)}</span><small>${v.us.map(ul).join('·')} <button class="say" style="width:32px;height:32px" data-say="${esc(v.es)}" aria-label="듣기">🔊</button></small></div>`).join('')||'<p>검색 결과가 없어요.</p>'};
+document.getElementById('dSearch').addEventListener('input',renderDict);
+document.getElementById('dUnits').addEventListener('click',e=>{const b=e.target.closest('[data-du]');if(!b)return;dU=+b.dataset.du;renderDict()});
+document.getElementById('dList').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say.replace(/\//g,','))});
+
+
+/* ---------- countries ---------- */
+const REG=[['북아메리카',['México']],['중앙아메리카 · 카리브',['Guatemala','El Salvador','Honduras','Nicaragua','Costa Rica','Cuba','República Dominicana','Panamá']],['남아메리카',['Colombia','Ecuador','Venezuela','Perú','Chile','Argentina','Uruguay','Paraguay','Bolivia']],['유럽',['España']]];
+const KOC={'España':'스페인','México':'멕시코','Guatemala':'과테말라','El Salvador':'엘살바도르','Honduras':'온두라스','Nicaragua':'니카라과','Costa Rica':'코스타리카','Cuba':'쿠바','República Dominicana':'도미니카 공화국','Panamá':'파나마','Colombia':'콜롬비아','Venezuela':'베네수엘라','Ecuador':'에콰도르','Perú':'페루','Bolivia':'볼리비아','Chile':'칠레','Argentina':'아르헨티나','Uruguay':'우루과이','Paraguay':'파라과이'};
+const capOf=c=>(CAP.find(x=>x[0]===c)||[])[1];
+document.getElementById('capList').innerHTML=REG.map(([r,cs])=>`<h3>${r}</h3><table class="ctab"><tbody>${cs.map(c=>`<tr><td>${KOC[c]}</td><td><b>${esc(c)}</b></td><td class="cap">${esc(capOf(c))}</td></tr>`).join('')}</tbody></table>`).join('');
+const ch2=document.getElementById('capHide');ch2.addEventListener('click',()=>{const on=ch2.getAttribute('aria-pressed')!=='true';ch2.setAttribute('aria-pressed',on);document.getElementById('v-countries').classList.toggle('hidecap',on);ch2.textContent=on?'수도 보이기':'수도 가리기';document.querySelectorAll('.ctab .cap').forEach(c=>c.style.filter='')});
+document.getElementById('capList').addEventListener('click',e=>{if(e.target.classList.contains('cap'))e.target.style.filter='none'});
+document.getElementById('capWrite').addEventListener('click',()=>{wCur='cap1'});
+
+/* ---------- irregular verbs ---------- */
+const IRR=[
+ ['완전 불규칙 — 통째로 외우기',[['ser','~이다(본질)',null],['ir','가다',null]]],
+ ['yo만 불규칙 — 나머지는 규칙',[['estar','~에 있다, ~한 상태다',[0]],['salir','나가다',[0]],['hacer','하다, 만들다',[0]],['ver','보다',[0]],['saber','알다',[0]]]],
+ ['어간 e → ie (nosotros·vosotros 제외)',[['querer','원하다',[0,1,2,5]],['tener','가지다 (yo는 tengo!)',[0,1,2,5]]]],
+ ['어간 o → ue / u → ue (nosotros·vosotros 제외)',[['poder','할 수 있다',[0,1,2,5]],['dormir','자다',[0,1,2,5]],['jugar','놀다, 경기하다',[0,1,2,5]]]]
+];
+const ITIPS={ser:'Soy de Corea. / Son las dos.',ir:'Voy a ver la televisión. (ir a + 원형 = ~할 것이다)',estar:'estoy만 불규칙, 나머지는 악센트 주의: estás, está, están',salir:'salgo — Salgo con el perro.',hacer:'hago — ¿Qué vas a hacer? / Hace frío.',ver:'veo, 그리고 vosotros는 veis (악센트 없음)',saber:'sé (악센트 필수! se는 다른 단어)',querer:'quiero — Quiero comer una manzana.',tener:'tengo(yo 불규칙) + ie 변화 — Tengo hambre.',poder:'puedo — ¿Puedes nadar?',dormir:'duermo — dormimos는 그대로',jugar:'juego — jugar al fútbol'};
+document.getElementById('irrList').innerHTML=IRR.map(([g,vs])=>`<div class="panel"><h3>${g}</h3><div class="scroll"><table><thead><tr><th>주어</th>${vs.map(v=>`<th>${v[0]}<br><span class="muted" style="font-weight:400">${v[1]}</span></th>`).join('')}</tr></thead><tbody>${P.map((p,i)=>`<tr><td>${p}</td>${vs.map(v=>{const f=VERBS[v[0]].f[i];const hl=v[2]===null||v[2].includes(i);return `<td><b style="${hl?'color:var(--red)':''}">${f}</b></td>`}).join('')}</tr>`).join('')}</tbody></table></div><ul>${vs.map(v=>`<li><b>${v[0]}</b>: ${esc(ITIPS[v[0]])}</li>`).join('')}</ul></div>`).join('')+`<div class="panel"><h3>특별한 것</h3><ul><li><b>hay</b> (haber): "~이 있다", 단수·복수 상관없이 항상 hay</li><li><b>llamarse</b>: 재귀동사 — me llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman</li><li><b>llover → llueve</b>(비가 오다), <b>nevar → nieva</b>(눈이 오다): 3인칭 단수로만 씀</li></ul></div>`;
+
+/* ---------- writing practice ---------- */
+const norm=s=>s.toLowerCase().replace(/[¡!¿?.,"“”…]/g,'').replace(/\s+/g,' ').trim();
+let wLoose=false,wCur=S.get('wCur','p-art1'),wShuf=false;
+const mkDlg=(u)=>{const ls=LINES[u]||[];return ls.map(([es,ko])=>{const ws=(es.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]).filter(w=>w.length>=3&&lookup(w));const t=ws.sort((a,b)=>b.length-a.length)[0];return t?{q:es.replace(t,'[[]]'),a:[t],k:ko}:null}).filter(Boolean)};
+const mkTr=(u)=>(LINES[u]||[]).map(([es,ko])=>({q:ko,a:[es],sent:true}));
+const WS=[
+ {id:'p-art1',t:'프린트 · 관사 1',d:'빈칸에 정관사 또는 부정관사를 쓰세요.',it:[['[[]] chico es inteligente. (the)','El'],['María compra [[]] casas. (some)','unas'],['[[]] gato está en la silla. (the)','El'],['Quiero comer [[]] manzana. (a)','una'],['Necesito [[]] bolígrafos. (some)','unos'],['[[]] profesora es amable. (the)','La'],['[[]] ventana está abierta. (the)','La'],['Necesito [[]] coche negro. (a)','un']]},
+ {id:'p-art2',t:'프린트 · 관사 2 (명사의 성)',d:'명사의 성별에 유의해 정관사를 쓰세요.',it:[['[[]] mapa es grande.','El'],['[[]] sofás son cómodos.','Los'],['[[]] idioma es difícil.','El'],['[[]] moto es rápida.','La'],['[[]] leones están en el zoo.','Los'],['[[]] flor es muy bonita.','La'],['Los niños están en [[]] parque.','el'],['Las chicas están en [[]] clase.','la']]},
+ {id:'p-art3',t:'프린트 · 틀린 부분 고치기',d:'올바르게 고친 문장 전체를 쓰세요.',sent:1,it:[['El mesa es grande.','La mesa es grande.'],['Las perros están en el jardín.','Los perros están en el jardín.'],['Un chicos son simpáticos.','Unos chicos son simpáticos.'],['La casa es bonito.','La casa es bonita.'],['Una estudiantes son inteligentes.','Unas estudiantes son inteligentes.|Unos estudiantes son inteligentes.']]},
+ {id:'p-serestar',t:'프린트 · ser / estar',d:'주어에 맞게 ser 또는 estar를 쓰세요.',it:[['Las chicas [[]] listas para bailar.','están'],['Mis amigos y yo [[]] en el aula pequeña.','estamos'],['Ariana [[]] de Argentina.','es'],['Ariana [[]] profesora de español.','es'],['Los relojes [[]] de Eva.','son'],['López vive en Barcelona, pero ahora [[]] en Ibiza.','está'],['Él [[]] escritor.','es'],['El coche [[]] azul.','es'],['Elena y tú [[]] cansados hoy.','estáis'],['Martín y Lucía [[]] médicos,','son'],['…pero ahora [[]] de vacaciones.','están']]},
+ {id:'p-reg',t:'프린트 · 규칙동사 현재형',d:'괄호 안 동사를 주어에 맞게 쓰세요.',it:[['Yo [[]] español todos los días. (estudiar)','estudio'],['Vosotros [[]] música rock. (escuchar)','escucháis'],['Sofía [[]] en un hospital. (trabajar)','trabaja'],['Marcos y yo [[]] fruta en el mercado. (comprar)','compramos'],['Tú [[]] tu coche viejo. (vender)','vendes'],['Carlos y María [[]] la lección. (comprender)','comprenden'],['Nosotros [[]] en Seúl. (vivir)','vivimos'],['Ella y tú [[]] las ventanas. (abrir)','abrís'],['Ustedes [[]] a la clase. (asistir)','asisten'],['Mateo [[]] café con leche por la mañana. (beber)','bebe']]},
+ {id:'p-hay',t:'프린트 · hay / estar',d:'hay 또는 estar를 알맞게 쓰세요.',it:[['En la mesa [[]] un libro.','hay'],['El libro [[]] en la mesa.','está'],['En el parque [[]] muchos niños.','hay'],['Mis amigos [[]] en el cine.','están'],['¿Dónde [[]] el baño?','está'],['En esta calle [[]] tres restaurantes.','hay'],['¿[[]] una farmacia cerca de aquí?','Hay'],['Tu coche [[]] delante de la casa.','está']]},
+ {id:'p-dem',t:'프린트 · 지시형용사',d:'이(este)·그(ese)·저(aquel)를 성·수에 맞게.',it:[['[[]] (이) libro es muy interesante.','Este'],['[[]] (그) chicas son mis amigas.','Esas'],['[[]] (저) coche es de mi padre.','Aquel'],['Me gustan [[]] (이) zapatos.','estos'],['[[]] (저) casas son antiguas.','Aquellas']]},
+ {id:'p-pos',t:'프린트 · 소유형용사',d:'괄호 뜻에 맞게, 뒤 명사에 성·수를 맞추세요.',it:[['[[]] (나의) madre es profesora.','Mi'],['[[]] (너의) libros están en la mesa.','Tus'],['[[]] (그의) hermanas viven en Madrid.','Sus'],['[[]] (우리들의) casa es grande.','Nuestra'],['[[]] (너희들의) amigos son simpáticos.','Vuestros'],['[[]] (그녀의) coche es nuevo.','Su'],['[[]] (나의) llaves están aquí.','Mis'],['[[]] (우리들의) profesoras son muy amables.','Nuestras'],['Yo tengo un perro. [[]] perro se llama Toby.','Mi'],['Tú tienes dos gatos. [[]] gatos son blancos.','Tus'],['María y Juan tienen una hija. [[]] hija estudia medicina.','Su'],['Nosotros tenemos un ordenador. [[]] ordenador es rápido.','Nuestro'],['Vosotros tenéis dos bicicletas. [[]] bicicletas son rojas.','Vuestras']]},
+ {id:'p-dir',t:'프린트 · 방위',d:'en el / al 또는 알맞은 말을 쓰세요.',it:[['Busan está [[]] sur de Corea del Sur.','en el'],['Portugal está [[]] oeste de España.','al'],['Daegu está [[]] sureste de Corea del Sur.','en el'],['China está [[]] oeste de Corea del Sur.','al'],['Seúl [[]] en el norte de Corea del Sur. (서울은 한국 북쪽에 있다)','está'],['Madrid está en el [[]] de España. (중심)','centro'],['Marruecos está [[]] de España. (남쪽, 땅 밖)','al sur'],['Málaga está en el [[]] de España. (남서쪽)','suroeste'],['북동쪽 = el [[]]','noreste'],['북서쪽 = el [[]]','noroeste']]},
+ {id:'cap1',t:'나라 → 수도 쓰기',d:'수도를 스페인어로 쓰세요 (악센트 주의).',it:CAP.map(([c,k])=>[`${KOC[c]} (${c})의 수도: [[]]`,k.includes('/')?'Sucre|La Paz|Sucre / La Paz':k])},
+ {id:'cap2',t:'한국어 → 나라 이름 쓰기',d:'나라 이름을 스페인어로 쓰세요.',it:CAP.map(([c])=>[`${KOC[c]} = [[]]`,c])},
+ ...[2,3,4,5,6,7,8].map(u=>({id:'dlg'+u,t:`${ul(u)} 대화 빈칸`,d:'본문 대화의 빈칸을 채우세요. 회색 글씨는 해석이에요.',dlg:u})),
+ ...[2,3,4,5,6,7,8].map(u=>({id:'tr'+u,t:`${ul(u)} 해석 보고 쓰기`,d:'한국어 해석을 보고 스페인어 문장 전체를 쓰세요.',tr:u}))
+];
+const getItems=set=>{let it;if(set.dlg)it=mkDlg(set.dlg);else if(set.tr)it=mkTr(set.tr);else it=set.it.map(([q,a])=>set.sent?{q,a:a.split('|'),sent:true}:{q,a:a.split('|')});return it};
+let wItems=[];
+const renderWSets=()=>{document.getElementById('wSets').innerHTML=WS.map(w=>`<button class="chip" data-ws="${w.id}" aria-pressed="${w.id===wCur}">${esc(w.t)}</button>`).join('')};
+const renderW=()=>{const set=WS.find(w=>w.id===wCur)||WS[0];wCur=set.id;renderWSets();wItems=getItems(set);if(wShuf&&!set.dlg)wItems=shuffle(wItems);
+  document.getElementById('wTitle').textContent=set.t;document.getElementById('wDesc').textContent=set.d;document.getElementById('wScore').textContent='';
+  document.getElementById('wBody').innerHTML=`<div class="wset ${set.dlg?'dlg':''}">${wItems.map((it,i)=>it.sent?`<div class="witem"><div class="wq">${i+1}. ${esc(it.q)}</div><input class="winp" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${i+1}번 답"><div class="wfb" id="wf${i}"></div></div>`:`<div class="witem"><div class="wq">${i+1}. ${esc(it.q).replace('[[]]',`<input class="blank" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${i+1}번 빈칸">`)}</div>${it.k?`<div class="wk">${esc(it.k)}</div>`:''}<div class="wfb" id="wf${i}"></div></div>`).join('')}</div>`};
+const okW=(v,a)=>{const n=norm(v);return a.some(x=>{const m=norm(x);return n===m||(wLoose&&strip0(n)===strip0(m))})};
+const gradeW=reveal=>{let ok=0;document.querySelectorAll('#wBody [data-i]').forEach(inp=>{const it=wItems[+inp.dataset.i];const fb=document.getElementById('wf'+inp.dataset.i);
+  if(reveal){fb.innerHTML=`정답: <b>${esc(it.a[0])}</b>`;return}
+  const v=inp.value;if(!v.trim()){inp.className=inp.className.replace(/ (ok|no)/,'');fb.textContent='';return}
+  const good=okW(v,it.a);if(good)ok++;inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
+  const acc=!good&&strip0(norm(v))===strip0(norm(it.a[0]));fb.innerHTML=good?'<span style="color:var(--ok)">✓ 정답</span>':`<span style="color:var(--bad)">${acc?'악센트만 틀렸어요':'✗'}</span> 정답: <b>${esc(it.a[0])}</b>`});
+  if(!reveal)document.getElementById('wScore').textContent=`${ok} / ${wItems.length} 정답`};
+document.getElementById('wSets').addEventListener('click',e=>{const b=e.target.closest('[data-ws]');if(!b)return;wCur=b.dataset.ws;S.set('wCur',wCur);renderW()});
+document.getElementById('wGrade').addEventListener('click',()=>gradeW(false));
+document.getElementById('wReveal').addEventListener('click',()=>gradeW(true));
+document.getElementById('wReset').addEventListener('click',renderW);
+document.getElementById('wLoose').addEventListener('click',e=>{wLoose=!wLoose;e.target.setAttribute('aria-pressed',wLoose)});
+document.getElementById('wShuf').addEventListener('click',e=>{wShuf=!wShuf;e.target.setAttribute('aria-pressed',wShuf);renderW()});
+document.getElementById('wBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.i!==undefined){e.preventDefault();const all=[...document.querySelectorAll('#wBody [data-i]')];const n=all[all.indexOf(e.target)+1];if(n)n.focus();else gradeW(false)}});
+let lastInp=null;document.getElementById('wBody').addEventListener('focusin',e=>{if(e.target.dataset.i!==undefined)lastInp=e.target});
+document.getElementById('wAcc').innerHTML=['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+document.getElementById('wAcc').addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('wAcc').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c||!lastInp)return;const i=lastInp;const s0=i.selectionStart??i.value.length;i.value=i.value.slice(0,s0)+c+i.value.slice(i.selectionEnd??s0);i.focus();i.setSelectionRange(s0+1,s0+1)});
+
+/* ---------- router ---------- */
+const route=()=>{let h=(location.hash||'#home').slice(1);
+  if(/^u\d$/.test(h)){curUnit=+h.slice(1);S.set('unit',curUnit);h='units'}
+  if(!document.getElementById('v-'+h))h='home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='units')renderUnit();if(h==='dict')renderDict();if(h==='write')renderW();if(h==='wrong')renderWrong();if(h==='drill'&&!dCur)nextDrill();
+  window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+renderStops();renderSetup();buildDeck();renderDrillChips();drawClock();route();
+}
+</script>
+</body>
+</html>
